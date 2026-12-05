@@ -180,7 +180,7 @@ internal sealed record ParameterContractInfo : ContractInfo
                     accessorDeclarations = indexerDeclaration.AccessorDeclarations;
                 }
 
-                firstNonContractStatements = new List<ICSharpStatement>(2);
+                firstNonContractStatements = [with(2)];
                 foreach (var accessorDeclaration in accessorDeclarations)
                 {
                     if (accessorDeclaration.Body is { })

@@ -72,7 +72,7 @@ public sealed class AssemblyTests
             where typeof(IClrTypeName).IsAssignableFrom(field.FieldType)
             select new { ClrTypeName = (IClrTypeName)field.GetValue(null), FieldName = field.Name };
 
-        var types = new Dictionary<IClrTypeName, string>(ClrTypeNameEqualityComparer.Default);
+        Dictionary<IClrTypeName, string> types = [with(ClrTypeNameEqualityComparer.Default)];
 
         foreach (var field in fields)
         {

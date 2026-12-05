@@ -8,7 +8,7 @@ using ReCommendedExtension.Extensions;
 
 namespace ReCommendedExtension.ContextActions.Annotations;
 
-public abstract class AnnotateWithMustDisposeResourceBase(ICSharpContextActionDataProvider provider) : AnnotateWithCodeAnnotation(provider)
+public closed class AnnotateWithMustDisposeResourceBase(ICSharpContextActionDataProvider provider) : AnnotateWithCodeAnnotation(provider)
 {
     [Pure]
     protected abstract bool IsTypeAnnotated(ITypeElement type);

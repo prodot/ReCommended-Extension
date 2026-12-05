@@ -156,8 +156,7 @@ public sealed class EnumFlags(ICSharpContextActionDataProvider provider) : AddCo
                 return factory.CreateExpression("$0 == $1", contractExpression, zeroExpression);
             }
 
-            var fields = new List<IField>(valueMembers.Count);
-            fields.AddRange(from value in valueMembers.Keys orderby value select valueMembers[value]);
+            List<IField> fields = [with(valueMembers.Count), ..from value in valueMembers.Keys orderby value select valueMembers[value]];
 
             var pattern = new StringBuilder("$0 >= $1 && $0 <= ");
             if (fields is [_, _, ..])

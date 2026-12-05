@@ -7,7 +7,7 @@ using JetBrains.ReSharper.Psi.Impl.Special;
 
 namespace ReCommendedExtension.ContextActions.Annotations;
 
-public abstract class AnnotateWith<A>(ICSharpContextActionDataProvider provider) : AnnotateWith(provider) where A : Attribute
+public closed class AnnotateWith<A>(ICSharpContextActionDataProvider provider) : AnnotateWith(provider) where A : Attribute
 {
     protected sealed override string AnnotationAttributeTypeName => typeof(A).Name;
 

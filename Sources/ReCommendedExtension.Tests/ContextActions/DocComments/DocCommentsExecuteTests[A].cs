@@ -7,7 +7,7 @@ using ReCommendedExtension.ContextActions.DocComments;
 
 namespace ReCommendedExtension.Tests.ContextActions.DocComments;
 
-public abstract class DocCommentsExecuteTests<A, N> : CSharpContextActionExecuteTestBase<A>
+public closed class DocCommentsExecuteTests<A, N> : CSharpContextActionExecuteTestBase<A>
     where A : XmlDocCommentContextAction<N> where N : class, ITreeNode
 {
     static void SetValue<T>(IContextBoundSettingsStore store, Expression<Func<XmlDocFormatterSettingsKey, T>> lambdaExpression, T value)

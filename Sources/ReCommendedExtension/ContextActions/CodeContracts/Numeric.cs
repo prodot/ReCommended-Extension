@@ -4,7 +4,7 @@ using ReCommendedExtension.ContextActions.CodeContracts.Internal;
 
 namespace ReCommendedExtension.ContextActions.CodeContracts;
 
-public abstract class Numeric(ICSharpContextActionDataProvider provider) : AddContractContextAction(provider)
+public closed class Numeric(ICSharpContextActionDataProvider provider) : AddContractContextAction(provider)
 {
     private protected CSharpNumericTypeInfo? NumericTypeInfo { get; private set; }
 

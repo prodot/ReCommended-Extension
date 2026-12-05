@@ -5,7 +5,7 @@ using JetBrains.ReSharper.Psi.Impl;
 
 namespace ReCommendedExtension.ContextActions.CodeContracts;
 
-public abstract class IntPtrUIntPtr(ICSharpContextActionDataProvider provider) : AddContractContextAction(provider)
+public closed class IntPtrUIntPtr(ICSharpContextActionDataProvider provider) : AddContractContextAction(provider)
 {
     private protected bool IsSigned { get; private set; }
 

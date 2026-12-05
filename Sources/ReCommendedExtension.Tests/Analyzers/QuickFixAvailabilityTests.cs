@@ -6,7 +6,7 @@ using NUnit.Framework;
 
 namespace ReCommendedExtension.Tests.Analyzers;
 
-public abstract class QuickFixAvailabilityTests : QuickFixAvailabilityTestBase
+public closed class QuickFixAvailabilityTests : QuickFixAvailabilityTestBase
 {
     readonly HighlightingExtensions.HighlightingStatistics highlightingStatistics = new();
 

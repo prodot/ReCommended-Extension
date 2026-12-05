@@ -12,7 +12,7 @@ using ReCommendedExtension.Extensions;
 
 namespace ReCommendedExtension.ContextActions.Strings;
 
-public abstract class ReplaceIsNullOrEmpty(ICSharpContextActionDataProvider provider) : ContextAction<IInvocationExpression>(provider)
+public closed class ReplaceIsNullOrEmpty(ICSharpContextActionDataProvider provider) : ContextAction<IInvocationExpression>(provider)
 {
     IInvocationExpression? selectedElement;
     ICSharpExpression? valueArgument;

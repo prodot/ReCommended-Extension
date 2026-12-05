@@ -6,7 +6,7 @@ using JetBrains.Util;
 
 namespace ReCommendedExtension.Analyzers.Annotation;
 
-public abstract class AttributeHighlighting(string message, bool includeAttributeBracketsInRange) : Highlighting(message)
+public closed class AttributeHighlighting(string message, bool includeAttributeBracketsInRange) : Highlighting(message)
 {
     public required IAttributesOwnerDeclaration AttributesOwnerDeclaration { get; init; }
 

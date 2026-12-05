@@ -149,7 +149,7 @@ internal sealed record PropertyContractInfo : ContractInfo
             accessorDeclarations = declaration.AccessorDeclarations;
         }
 
-        firstNonContractStatements = new List<ICSharpStatement>(2);
+        firstNonContractStatements = [with(2)];
 
         foreach (var accessorDeclaration in accessorDeclarations)
         {

@@ -7,7 +7,7 @@ using ReCommendedExtension.Extensions;
 
 namespace ReCommendedExtension.Analyzers.MemberInvocation.Inspections;
 
-internal abstract record Pattern : Inspection
+internal closed record Pattern : Inspection
 {
     [Pure]
     static string? TryGetItemDefaultValue(IType collectionType, ITreeNode context)

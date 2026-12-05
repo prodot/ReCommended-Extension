@@ -10,10 +10,14 @@ namespace ReCommendedExtension.Extensions;
 
 internal static class AttributesOwnerDeclarationExtensions
 {
-    static readonly HashSet<string> wellKnownUnitTestingAssemblyNames = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "MSTest.TestFramework", "Microsoft.VisualStudio.TestPlatform.TestFramework", "nunit.framework", "xunit.core",
-    };
+    static readonly HashSet<string> wellKnownUnitTestingAssemblyNames =
+    [
+        with(StringComparer.OrdinalIgnoreCase),
+        "MSTest.TestFramework",
+        "Microsoft.VisualStudio.TestPlatform.TestFramework",
+        "nunit.framework",
+        "xunit.core",
+    ];
 
     extension(IAttributesOwnerDeclaration attributesOwnerDeclaration)
     {

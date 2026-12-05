@@ -108,7 +108,7 @@ internal sealed record OtherArgument : Inspection
         {
             if (arg.Value.AsCollectionCreation is { Count: > 0, Expression: ICollectionExpression or IArrayCreationExpression } collectionCreation)
             {
-                var characters = new List<char>(collectionCreation.Count);
+                List<char> characters = [with(collectionCreation.Count)];
 
                 foreach (var s in collectionCreation.AllElementsAsStringConstants)
                 {

@@ -4,7 +4,7 @@ using JetBrains.ReSharper.Psi.Tree;
 
 namespace ReCommendedExtension.Analyzers.InterfaceImplementation;
 
-public abstract class ImplementOperatorsHighlighting(string message, IClassLikeDeclaration declaration) : Highlighting(message)
+public closed class ImplementOperatorsHighlighting(string message, IClassLikeDeclaration declaration) : Highlighting(message)
 {
     public sealed override DocumentRange CalculateRange() => declaration.NameIdentifier.GetDocumentRange();
 }

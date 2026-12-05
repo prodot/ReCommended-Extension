@@ -12,7 +12,7 @@ using JetBrains.Util;
 
 namespace ReCommendedExtension.ContextActions.DocComments;
 
-public abstract class XmlDocCommentContextAction<N>(ICSharpContextActionDataProvider provider) : ContextActionBase where N : class, ITreeNode
+public closed class XmlDocCommentContextAction<N>(ICSharpContextActionDataProvider provider) : ContextActionBase where N : class, ITreeNode
 {
     protected sealed record Settings
     {

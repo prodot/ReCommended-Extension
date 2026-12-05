@@ -1,6 +1,6 @@
 ﻿namespace ReCommendedExtension.Analyzers.MemberInvocation.Rules;
 
-internal abstract record MemberSignature
+internal closed record MemberSignature
 {
     public bool IsStatic { get; init; }
 }

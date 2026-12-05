@@ -8,7 +8,7 @@ using JetBrains.Util;
 
 namespace ReCommendedExtension.ContextActions;
 
-public abstract class ContextAction<N>(ICSharpContextActionDataProvider provider) : ContextActionBase where N : class, ITreeNode
+public closed class ContextAction<N>(ICSharpContextActionDataProvider provider) : ContextActionBase where N : class, ITreeNode
 {
     internal IPsiModule PsiModule => provider.PsiModule;
 

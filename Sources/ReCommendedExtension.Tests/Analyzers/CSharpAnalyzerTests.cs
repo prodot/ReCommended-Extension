@@ -6,7 +6,7 @@ using NUnit.Framework;
 
 namespace ReCommendedExtension.Tests.Analyzers;
 
-public abstract class CSharpAnalyzerTests : CSharpHighlightingTestBase
+public closed class CSharpAnalyzerTests : CSharpHighlightingTestBase
 {
     readonly HighlightingExtensions.HighlightingStatistics highlightingStatistics = new();
 

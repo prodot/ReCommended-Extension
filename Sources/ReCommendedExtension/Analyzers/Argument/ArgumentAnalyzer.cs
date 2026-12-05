@@ -67,8 +67,6 @@ public sealed class ArgumentAnalyzer : ElementProblemAnalyzer<ICSharpInvocationI
                                 methodSignature.GenericParametersCount,
                                 false,
                                 out _),
-
-                            _ => throw new NotSupportedException(),
                         };
 
                         if (memberExists)
@@ -106,8 +104,6 @@ public sealed class ArgumentAnalyzer : ElementProblemAnalyzer<ICSharpInvocationI
                                 methodSignature.GenericParametersCount,
                                 false,
                                 out _),
-
-                            _ => throw new NotSupportedException(),
                         };
 
                         if (memberExists)
@@ -186,8 +182,6 @@ public sealed class ArgumentAnalyzer : ElementProblemAnalyzer<ICSharpInvocationI
                                     otherArgument.ReplacementSignature.GenericParametersCount ?? methodSignature.GenericParametersCount,
                                     argument.NameIdentifier is { },
                                     out parameterNames),
-
-                                _ => throw new NotSupportedException(),
                             };
 
                             if (memberExists)
@@ -298,8 +292,6 @@ public sealed class ArgumentAnalyzer : ElementProblemAnalyzer<ICSharpInvocationI
                                     methodSignature.GenericParametersCount,
                                     otherArguments.Any(arg => arg.NameIdentifier is { }),
                                     out parameterNames),
-
-                                _ => throw new NotSupportedException(),
                             };
 
                             if (memberExists)

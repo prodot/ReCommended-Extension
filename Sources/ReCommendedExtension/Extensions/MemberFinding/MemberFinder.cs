@@ -11,14 +11,12 @@ internal static class MemberFinder
         {
             parameterNames = [];
 
-            foreach (var member in members)
+            outer: foreach (var member in members)
             {
                 if (parameters is [])
                 {
                     return true;
                 }
-
-                var continueWithNextMember = false;
 
                 if (returnParameterNames)
                 {
@@ -36,17 +34,12 @@ internal static class MemberFinder
                         {
                             parameterNames[i] = memberParameter.ShortName;
                         }
+
                         continue;
                     }
 
-                    continueWithNextMember = true;
-                    break;
-                }
-
-                if (continueWithNextMember)
-                {
                     parameterNames = [];
-                    continue;
+                    continue outer;
                 }
 
                 return true;

@@ -7,7 +7,7 @@ using ReCommendedExtension.Extensions;
 
 namespace ReCommendedExtension.ContextActions.Annotations;
 
-public abstract class AnnotateWithCodeAnnotation(ICSharpContextActionDataProvider provider) : AnnotateWith(provider)
+public closed class AnnotateWithCodeAnnotation(ICSharpContextActionDataProvider provider) : AnnotateWith(provider)
 {
     protected override bool IsAttribute(IAttribute attribute) => attribute.GetAttributeType().GetClrName().ShortName == AnnotationAttributeTypeName;
 

@@ -92,7 +92,7 @@ internal static class CSharpArgumentsOwnerExtensions
             ICSharpArgument? extensionArgument,
             [NonNegativeValue] int expectedArgumentCount)
         {
-            var parameterArguments = new Dictionary<IParameter, ICSharpArgument>(expectedArgumentCount);
+            Dictionary<IParameter, ICSharpArgument> parameterArguments = [with(expectedArgumentCount)];
             var additionalParamsArguments = null as List<ICSharpArgument>;
 
             foreach (var argument in argumentsOwner.Arguments)

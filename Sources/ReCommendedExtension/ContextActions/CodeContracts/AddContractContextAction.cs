@@ -11,7 +11,7 @@ using ReCommendedExtension.Extensions;
 
 namespace ReCommendedExtension.ContextActions.CodeContracts;
 
-public abstract class AddContractContextAction(ICSharpContextActionDataProvider provider) : ContextAction<IDeclaration>(provider)
+public closed class AddContractContextAction(ICSharpContextActionDataProvider provider) : ContextAction<IDeclaration>(provider)
 {
     ContractInfo? contractInfo;
 

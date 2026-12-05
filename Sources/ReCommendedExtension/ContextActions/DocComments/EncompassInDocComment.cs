@@ -9,7 +9,7 @@ using JetBrains.TextControl;
 
 namespace ReCommendedExtension.ContextActions.DocComments;
 
-public abstract class EncompassInDocComment(ICSharpContextActionDataProvider provider) : XmlDocCommentContextAction<IDocCommentNode>(provider)
+public closed class EncompassInDocComment(ICSharpContextActionDataProvider provider) : XmlDocCommentContextAction<IDocCommentNode>(provider)
 {
     [Pure]
     static (int start, int end) GetWordBoundaries(string text, [NonNegativeValue] int position)

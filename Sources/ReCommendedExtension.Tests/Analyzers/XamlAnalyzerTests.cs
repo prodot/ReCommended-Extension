@@ -6,7 +6,7 @@ using NUnit.Framework;
 
 namespace ReCommendedExtension.Tests.Analyzers;
 
-public abstract class XamlAnalyzerTests : XamlHighlightingTestBase
+public closed class XamlAnalyzerTests : XamlHighlightingTestBase
 {
     readonly HighlightingExtensions.HighlightingStatistics highlightingStatistics = new();
 

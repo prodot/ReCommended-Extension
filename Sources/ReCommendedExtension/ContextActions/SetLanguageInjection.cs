@@ -148,9 +148,11 @@ public sealed class SetLanguageInjection(ICSharpContextActionDataProvider provid
             select new InjectLanguageActionItem(injectorProvider, node),
         ];
 
-        var languageEqualsCommentTexts = new HashSet<string>(
-            from actionItem in actionItems select actionItem.InjectorProvider.LanguageEqualsCommentTexts[0],
-            StringComparer.OrdinalIgnoreCase);
+        HashSet<string> languageEqualsCommentTexts =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
+            ..from actionItem in actionItems select actionItem.InjectorProvider.LanguageEqualsCommentTexts[0],
+        ];
 
         foreach (var actionItem in actionItems)
         {

@@ -1,6 +1,6 @@
 ﻿namespace ReCommendedExtension.Analyzers.Argument.Inspections;
 
-internal abstract record Inspection
+internal closed record Inspection
 {
     public required string Message { get; init; }
 }

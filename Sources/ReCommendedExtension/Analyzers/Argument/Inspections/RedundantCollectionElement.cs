@@ -3,7 +3,7 @@ using ReCommendedExtension.Extensions.Collections;
 
 namespace ReCommendedExtension.Analyzers.Argument.Inspections;
 
-internal abstract record RedundantCollectionElement : Inspection
+internal closed record RedundantCollectionElement : Inspection
 {
     const byte nonEquivalenceGroupId = 0xFF;
 
@@ -40,7 +40,7 @@ internal abstract record RedundantCollectionElement : Inspection
             }
             else
             {
-                set ??= new HashSet<string>(collectionCreation.Count, StringComparer.Ordinal);
+                set ??= [with(collectionCreation.Count, StringComparer.Ordinal)];
 
                 if (!set.Add(s))
                 {
@@ -65,7 +65,7 @@ internal abstract record RedundantCollectionElement : Inspection
     public static DuplicateCollectionElement Char { get; } = new()
     {
         Selector = collectionCreation => collectionCreation.Count > 1
-            ? Iterate(collectionCreation.ElementsWithCharConstants, new HashSet<char>(collectionCreation.Count))
+            ? Iterate(collectionCreation.ElementsWithCharConstants, [with(collectionCreation.Count)])
             : [],
         Message = "The character is already passed.",
     };
@@ -73,7 +73,7 @@ internal abstract record RedundantCollectionElement : Inspection
     public static DuplicateCollectionElement String { get; } = new()
     {
         Selector = collectionCreation => collectionCreation.Count > 1
-            ? Iterate(collectionCreation.ElementsWithStringConstants, new HashSet<string>(collectionCreation.Count, StringComparer.Ordinal))
+            ? Iterate(collectionCreation.ElementsWithStringConstants, [with(collectionCreation.Count, StringComparer.Ordinal)])
             : [],
         Message = "The string is already passed.",
     };

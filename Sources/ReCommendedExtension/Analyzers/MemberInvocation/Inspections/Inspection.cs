@@ -8,7 +8,7 @@ using ReCommendedExtension.Extensions;
 
 namespace ReCommendedExtension.Analyzers.MemberInvocation.Inspections;
 
-internal abstract record Inspection
+internal closed record Inspection
 {
     protected record struct BinaryOperatorExpression(
         BinaryOperatorExpressionOperand LeftOperand,
@@ -78,14 +78,12 @@ internal abstract record Inspection
         public required IBinaryExpression Expression { get; init; }
     }
 
-    protected abstract record BinaryOperatorExpressionOperand;
-
-    protected sealed record InvocationExpression : BinaryOperatorExpressionOperand
+    protected sealed record InvocationExpression
     {
         public static InvocationExpression Default { get; } = new();
     }
 
-    protected sealed record Number : BinaryOperatorExpressionOperand
+    protected sealed record Number
     {
         static readonly Number zero = new() { Value = 0 };
         static readonly Number minusOne = new() { Value = -1 };
@@ -101,6 +99,8 @@ internal abstract record Inspection
 
         public required int Value { get; init; }
     }
+
+    protected readonly union BinaryOperatorExpressionOperand(InvocationExpression, Number);
 
     protected enum Operator
     {

@@ -11,7 +11,7 @@ using JetBrains.ReSharper.Psi.Util;
 
 namespace ReCommendedExtension.ContextActions.CodeContracts.Internal;
 
-internal abstract record ContractInfo
+internal closed record ContractInfo
 {
     sealed record ContractStatementInfo
     {

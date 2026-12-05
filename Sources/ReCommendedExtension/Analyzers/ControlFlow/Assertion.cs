@@ -5,7 +5,7 @@ using JetBrains.Util;
 
 namespace ReCommendedExtension.Analyzers.ControlFlow;
 
-public abstract record Assertion
+public closed record Assertion
 {
     /// <remarks>
     /// Indicates that the expression has already been processed.

@@ -112,7 +112,7 @@ public sealed class ReflowDocComments(ICSharpContextActionDataProvider provider)
         Any,
     }
 
-    abstract record TagInfo
+    closed record TagInfo
     {
         public required string Name { get; init; }
     }
@@ -135,7 +135,7 @@ public sealed class ReflowDocComments(ICSharpContextActionDataProvider provider)
         public required NestedTagInterior Interior { get; init; }
     }
 
-    abstract record Token
+    closed record Token
     {
         public static TextToken Lexeme(string text, bool hasSpaceBefore = false) => new(text, TextTokenKind.Lexeme, hasSpaceBefore);
 
@@ -607,7 +607,7 @@ public sealed class ReflowDocComments(ICSharpContextActionDataProvider provider)
                                 return false; // the tag should not have any attribute
                             }
 
-                            detectedTags ??= new HashSet<string>(StringComparer.Ordinal);
+                            detectedTags ??= [with(StringComparer.Ordinal)];
 
                             if (detectedTags.Add(tagInfo.Name))
                             {
@@ -634,7 +634,7 @@ public sealed class ReflowDocComments(ICSharpContextActionDataProvider provider)
                                 return false; // unknown value
                             }
 
-                            detectedTags ??= new HashSet<string>(StringComparer.Ordinal);
+                            detectedTags ??= [with(StringComparer.Ordinal)];
 
                             if (detectedTags.Add($"{tagInfo.Name}.{attributeValue}"))
                             {

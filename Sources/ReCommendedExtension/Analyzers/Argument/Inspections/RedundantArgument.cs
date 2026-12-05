@@ -5,7 +5,7 @@ using ReCommendedExtension.Extensions;
 
 namespace ReCommendedExtension.Analyzers.Argument.Inspections;
 
-internal abstract record RedundantArgument : Inspection
+internal closed record RedundantArgument : Inspection
 {
     public static RedundantArgumentByPosition FormatProvider { get; } =
         new() { Condition = _ => true, Message = "Passing a format provider is redundant." };
@@ -104,7 +104,7 @@ internal abstract record RedundantArgument : Inspection
             [Pure]
             static IEnumerable<ICSharpArgument> Iterate(TreeNodeCollection<ICSharpArgument?> args)
             {
-                var set = new HashSet<char>(args.Count);
+                HashSet<char> set = [with(args.Count)];
 
                 foreach (var argument in args)
                 {

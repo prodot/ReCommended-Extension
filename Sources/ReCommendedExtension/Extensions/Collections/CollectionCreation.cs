@@ -4,7 +4,7 @@ using JetBrains.ReSharper.Psi.Util;
 
 namespace ReCommendedExtension.Extensions.Collections;
 
-internal abstract class CollectionCreation
+internal closed class CollectionCreation
 {
     [Pure]
     public static CollectionCreation? TryFrom(ICSharpExpression? expression)

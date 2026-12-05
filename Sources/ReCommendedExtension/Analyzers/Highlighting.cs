@@ -3,7 +3,7 @@ using JetBrains.ReSharper.Feature.Services.Daemon;
 
 namespace ReCommendedExtension.Analyzers;
 
-public abstract class Highlighting(string message) : IHighlighting
+public closed class Highlighting(string message) : IHighlighting
 {
     public string ErrorStripeToolTip => message;
 
