@@ -74,6 +74,10 @@ public static class ClrTypeNames
 
     internal static readonly IClrTypeName IComparisonOperators = new ClrTypeName("System.Numerics.IComparisonOperators`3");
 
+    internal static readonly IClrTypeName BFloat16 = new ClrTypeName("System.Numerics.BFloat16");
+
+    internal static readonly IClrTypeName NFloat = new ClrTypeName("System.Runtime.InteropServices.NFloat");
+
     internal static readonly IClrTypeName StringSplitOptions = GetClrTypeName<StringSplitOptions>();
 
     internal static readonly IClrTypeName NumberStyles = GetClrTypeName<NumberStyles>();

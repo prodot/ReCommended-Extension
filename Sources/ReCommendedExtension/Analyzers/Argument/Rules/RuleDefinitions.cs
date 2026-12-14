@@ -29,6 +29,8 @@ internal static class RuleDefinitions
         { PredefinedType.DOUBLE_FQN, CreateFloatingPointNumberMembers(Parameter.Double) },
         { PredefinedType.FLOAT_FQN, CreateFloatingPointNumberMembers(Parameter.Single) },
         { PredefinedType.HALF_FQN, CreateFloatingPointNumberMembers(Parameter.Half) },
+        { ClrTypeNames.BFloat16, CreateFloatingPointNumberMembers(Parameter.BFloat16) },
+        { ClrTypeNames.NFloat, CreateFloatingPointNumberMembers(Parameter.NFloat) },
         { ClrTypeNames.Math, CreateMathMembers() },
         { ClrTypeNames.MathF, CreateMathFMembers() },
         { PredefinedType.DATETIME_FQN, CreateDateTimeMembers() },

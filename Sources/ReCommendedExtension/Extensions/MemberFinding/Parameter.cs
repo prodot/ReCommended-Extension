@@ -64,6 +64,10 @@ internal sealed record Parameter
 
     public static Parameter Half { get; } = new() { IsType = t => t.IsHalf() };
 
+    public static Parameter BFloat16 { get; } = new() { IsType = t => t.IsBFloat16() };
+
+    public static Parameter NFloat { get; } = new() { IsType = t => t.IsNFloat() };
+
     public static Parameter Guid { get; } = new() { IsType = t => t.IsGuid() };
 
     public static Parameter TimeSpan { get; } = new() { IsType = t => t.IsTimeSpan() };

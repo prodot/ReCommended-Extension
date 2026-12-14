@@ -1,0 +1,20 @@
+﻿using System;
+using System.Runtime.InteropServices;
+
+namespace Test
+{
+    public class ExpressionResults
+    {
+        public void ExpressionResult(NFloat number)
+        {
+            var result11 = |number.Equals(null)|(0);
+        }
+
+        public void NoDetection(NFloat number)
+        {
+            number.Equals(null);
+        }
+    }
+}
+---------------------------------------------------------
+(0): ReSharper Suggestion: The expression is always false.

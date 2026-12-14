@@ -660,6 +660,92 @@ public abstract record NumberInfo
     }
 
     [Pure]
+    static BFloat16? TryGetBFloat16Constant(ICSharpExpression? expression, out bool implicitlyConverted)
+    {
+        if (expression is IConstantValueOwner constantValueOwner)
+        {
+            switch (constantValueOwner.ConstantValue)
+            {
+                case { Kind: ConstantValueKind.Byte, ByteValue: var value }:
+                    implicitlyConverted = true;
+                    return value;
+
+                case { Kind: ConstantValueKind.Sbyte, SbyteValue: var value }:
+                    implicitlyConverted = true;
+                    return value;
+            }
+        }
+
+        implicitlyConverted = false;
+        return null;
+    }
+
+    [Pure]
+    static NFloat? TryGetNFloatConstant(ICSharpExpression? expression, out bool implicitlyConverted)
+    {
+        if (expression is IConstantValueOwner constantValueOwner)
+        {
+            switch (constantValueOwner.ConstantValue)
+            {
+                case { Kind: ConstantValueKind.Double, DoubleValue: var value }:
+                    implicitlyConverted = false;
+                    return (NFloat)value;
+
+                case { Kind: ConstantValueKind.Float, FloatValue: var value }:
+                    implicitlyConverted = true;
+                    return value;
+
+                case { Kind: ConstantValueKind.Byte, ByteValue: var value }:
+                    implicitlyConverted = true;
+                    return value;
+
+                case { Kind: ConstantValueKind.Sbyte, SbyteValue: var value }:
+                    implicitlyConverted = true;
+                    return value;
+
+                case { Kind: ConstantValueKind.Short, ShortValue: var value }:
+                    implicitlyConverted = true;
+                    return value;
+
+                case { Kind: ConstantValueKind.Ushort, UshortValue: var value }:
+                    implicitlyConverted = true;
+                    return value;
+
+                case { Kind: ConstantValueKind.Int, IntValue: var value }:
+                    implicitlyConverted = true;
+                    return value;
+
+                case { Kind: ConstantValueKind.Uint, UintValue: var value }:
+                    implicitlyConverted = true;
+                    return value;
+
+                case { Kind: ConstantValueKind.Long, LongValue: var value }:
+                    implicitlyConverted = true;
+                    return value;
+
+                case { Kind: ConstantValueKind.Ulong, UlongValue: var value }:
+                    implicitlyConverted = true;
+                    return value;
+
+                case { Kind: ConstantValueKind.Nint, IntValue: var value }:
+                    implicitlyConverted = true;
+                    return value;
+
+                case { Kind: ConstantValueKind.Nuint, UintValue: var value }:
+                    implicitlyConverted = true;
+                    return value;
+
+                case { Kind: ConstantValueKind.Char, CharValue: var value }:
+                    implicitlyConverted = true;
+                    return value;
+            }
+        }
+
+        implicitlyConverted = false;
+        return null;
+    }
+
+    [Pure]
     static string CastConstantToByte(ICSharpExpression constant, bool implicitlyConverted)
     {
         if (implicitlyConverted)
@@ -1163,6 +1249,22 @@ public abstract record NumberInfo
         Cast = expression => expression.Cast("Half").GetText(),
     };
 
+    static NumberInfo<BFloat16> BFloat16 { get; } = new()
+    {
+        ClrTypeName = ClrTypeNames.BFloat16,
+        FormatSpecifiers = FormatSpecifiers.GeneralZeroPrecisionRedundant | FormatSpecifiers.RoundtripPrecisionRedundant,
+        TryGetConstant = TryGetBFloat16Constant,
+        Cast = expression => expression.Cast("BFloat16").GetText(),
+    };
+
+    static NumberInfo<NFloat> NFloat { get; } = new()
+    {
+        ClrTypeName = ClrTypeNames.NFloat,
+        FormatSpecifiers = FormatSpecifiers.GeneralZeroPrecisionRedundant | FormatSpecifiers.RoundtripPrecisionRedundant,
+        TryGetConstant = TryGetNFloatConstant,
+        Cast = expression => expression.Cast("NFloat").GetText(),
+    };
+
     [Pure]
     internal static NumberInfo? TryGet(IType type)
         => type switch
@@ -1183,6 +1285,8 @@ public abstract record NumberInfo
             var t when t.IsDouble() => Double,
             var t when t.IsFloat() => Single,
             var t when t.IsHalf() => Half,
+            var t when t.IsBFloat16() => BFloat16,
+            var t when t.IsNFloat() => NFloat,
             _ => null,
         };
 

@@ -9,6 +9,8 @@ using ReCommendedExtension.Tests.Missing;
 using int128 = ReCommendedExtension.Extensions.NumberInfos.Int128;
 using uint128 = ReCommendedExtension.Extensions.NumberInfos.UInt128;
 using half = ReCommendedExtension.Extensions.NumberInfos.Half;
+using bFloat16 = ReCommendedExtension.Extensions.NumberInfos.BFloat16;
+using nFloat = ReCommendedExtension.Extensions.NumberInfos.NFloat;
 using dateOnly = ReCommendedExtension.Tests.Missing.DateOnly;
 using timeOnly = ReCommendedExtension.Tests.Missing.TimeOnly;
 
@@ -499,6 +501,64 @@ public sealed class ExpressionResultAnalyzerTests : CSharpAnalyzerTests
             half.NaN,
             half.PositiveInfinity,
             half.NegativeInfinity,
+        ];
+
+        // expression result
+
+        Test(n => n.Equals(null), _ => false, values);
+
+        DoNamedTest();
+    }
+
+    [Test]
+    [TestNet110]
+    public void BFloat16()
+    {
+        bFloat16[] values =
+        [
+            (sbyte)0,
+            (sbyte)1,
+            (sbyte)2,
+            -1,
+            -2,
+            (bFloat16)(-0f),
+            (bFloat16)1.2f,
+            (bFloat16)(-1.2f),
+            bFloat16.MaxValue,
+            bFloat16.MinValue,
+            bFloat16.Epsilon,
+            bFloat16.NaN,
+            bFloat16.PositiveInfinity,
+            bFloat16.NegativeInfinity,
+        ];
+
+        // expression result
+
+        Test(n => n.Equals(null), _ => false, values);
+
+        DoNamedTest();
+    }
+
+    [Test]
+    [TestNet60]
+    public void NFloat()
+    {
+        nFloat[] values =
+        [
+            0,
+            -0f,
+            1,
+            2,
+            -1,
+            -2,
+            1.2f,
+            -1.2f,
+            nFloat.MaxValue,
+            nFloat.MinValue,
+            nFloat.Epsilon,
+            nFloat.NaN,
+            nFloat.PositiveInfinity,
+            nFloat.NegativeInfinity,
         ];
 
         // expression result

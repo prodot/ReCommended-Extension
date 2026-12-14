@@ -67,6 +67,12 @@ internal static class TypeExtensions
         public bool IsHalf() => type.IsClrType(PredefinedType.HALF_FQN);
 
         [Pure]
+        public bool IsBFloat16() => type.IsClrType(ClrTypeNames.BFloat16);
+
+        [Pure]
+        public bool IsNFloat() => type.IsClrType(ClrTypeNames.NFloat);
+
+        [Pure]
         public bool IsTimeSpanStyles() => type.IsClrType(ClrTypeNames.TimeSpanStyles);
 
         [Pure]

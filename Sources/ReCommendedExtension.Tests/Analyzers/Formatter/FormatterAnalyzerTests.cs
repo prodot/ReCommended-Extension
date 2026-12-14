@@ -10,6 +10,8 @@ using ReCommendedExtension.Tests.Missing;
 using int128 = ReCommendedExtension.Extensions.NumberInfos.Int128;
 using uint128 = ReCommendedExtension.Extensions.NumberInfos.UInt128;
 using half = ReCommendedExtension.Extensions.NumberInfos.Half;
+using bFloat16 = ReCommendedExtension.Extensions.NumberInfos.BFloat16;
+using nFloat = ReCommendedExtension.Extensions.NumberInfos.NFloat;
 using dateOnly = ReCommendedExtension.Tests.Missing.DateOnly;
 using timeOnly = ReCommendedExtension.Tests.Missing.TimeOnly;
 
@@ -926,6 +928,82 @@ public sealed class FormatterAnalyzerTests : CSharpAnalyzerTests
             half.NaN,
             half.PositiveInfinity,
             half.NegativeInfinity,
+        ];
+
+        Test(n => $"{n:G}", n => $"{n}", values);
+        Test(n => $"{n:G0}", n => $"{n}", values);
+        Test(n => $"{n:E6}", n => $"{n:E}", values);
+        Test(n => $"{n:e6}", n => $"{n:e}", values);
+
+        Test(n => string.Format("{0:G}", n), n => string.Format("{0}", n), values);
+        Test(n => string.Format("{0:G0}", n), n => string.Format("{0}", n), values);
+        Test(n => string.Format("{0:E6}", n), n => string.Format("{0:E}", n), values);
+        Test(n => string.Format("{0:e6}", n), n => string.Format("{0:e}", n), values);
+
+        Test(values, false, [null, "", "G", "G0"], ["E6", "e6"], [], []);
+
+        DoNamedTest();
+    }
+
+    [Test]
+    [TestNet110]
+    [SuppressMessage("ReSharper", "UseStringInterpolation")]
+    public void BFloat16()
+    {
+        bFloat16[] values =
+        [
+            (sbyte)0,
+            (sbyte)1,
+            (sbyte)2,
+            -1,
+            -2,
+            (bFloat16)(-0f),
+            (bFloat16)1.2f,
+            (bFloat16)(-1.2f),
+            bFloat16.MaxValue,
+            bFloat16.MinValue,
+            bFloat16.Epsilon,
+            bFloat16.NaN,
+            bFloat16.PositiveInfinity,
+            bFloat16.NegativeInfinity,
+        ];
+
+        Test(n => $"{n:G}", n => $"{n}", values);
+        Test(n => $"{n:G0}", n => $"{n}", values);
+        Test(n => $"{n:E6}", n => $"{n:E}", values);
+        Test(n => $"{n:e6}", n => $"{n:e}", values);
+
+        Test(n => string.Format("{0:G}", n), n => string.Format("{0}", n), values);
+        Test(n => string.Format("{0:G0}", n), n => string.Format("{0}", n), values);
+        Test(n => string.Format("{0:E6}", n), n => string.Format("{0:E}", n), values);
+        Test(n => string.Format("{0:e6}", n), n => string.Format("{0:e}", n), values);
+
+        Test(values, false, [null, "", "G", "G0"], ["E6", "e6"], [], []);
+
+        DoNamedTest();
+    }
+
+    [Test]
+    [TestNet70]
+    [SuppressMessage("ReSharper", "UseStringInterpolation")]
+    public void NFloat()
+    {
+        nFloat[] values =
+        [
+            0,
+            -0f,
+            1,
+            2,
+            -1,
+            -2,
+            1.2f,
+            -1.2f,
+            nFloat.MaxValue,
+            nFloat.MinValue,
+            nFloat.Epsilon,
+            nFloat.NaN,
+            nFloat.PositiveInfinity,
+            nFloat.NegativeInfinity,
         ];
 
         Test(n => $"{n:G}", n => $"{n}", values);

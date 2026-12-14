@@ -10,6 +10,8 @@ using ReCommendedExtension.Tests.Missing;
 using int128 = ReCommendedExtension.Extensions.NumberInfos.Int128;
 using uint128 = ReCommendedExtension.Extensions.NumberInfos.UInt128;
 using half = ReCommendedExtension.Extensions.NumberInfos.Half;
+using bFloat16 = ReCommendedExtension.Extensions.NumberInfos.BFloat16;
+using nFloat = ReCommendedExtension.Extensions.NumberInfos.NFloat;
 using dateOnly = ReCommendedExtension.Tests.Missing.DateOnly;
 using timeOnly = ReCommendedExtension.Tests.Missing.TimeOnly;
 using mathF = ReCommendedExtension.Tests.Missing.MathF;
@@ -1099,6 +1101,177 @@ public sealed class ArgumentAnalyzerTests : CSharpAnalyzerTests
         Test(n => half.Round(n, MidpointRounding.ToEven), n => half.Round(n), values);
         Test((n, mode) => half.Round(n, 0, mode), (n, mode) => half.Round(n, mode), values, roundings);
         Test((n, digits) => half.Round(n, digits, MidpointRounding.ToEven), (n, digits) => half.Round(n, digits), values, digitsValues);
+
+        DoNamedTest();
+    }
+
+    [Test]
+    [TestNet110]
+    [SuppressMessage("ReSharper", "ConvertClosureToMethodGroup")]
+    [SuppressMessage("ReSharper", "RedundantArgument")]
+    public void BFloat16()
+    {
+        bFloat16[] values =
+        [
+            (sbyte)0,
+            (sbyte)1,
+            (sbyte)2,
+            -1,
+            -2,
+            (bFloat16)(-0f),
+            (bFloat16)1.2f,
+            (bFloat16)(-1.2f),
+            bFloat16.MaxValue,
+            bFloat16.MinValue,
+            bFloat16.Epsilon,
+            bFloat16.NaN,
+            bFloat16.PositiveInfinity,
+            bFloat16.NegativeInfinity,
+        ];
+
+        // redundant argument
+
+        Test(n => bFloat16.Parse($"{n}", NumberStyles.Float | NumberStyles.AllowThousands), n => bFloat16.Parse($"{n}"), values);
+        Test(n => bFloat16.Parse($"{n}", null), n => bFloat16.Parse($"{n}"), values);
+        Test(
+            (n, provider) => bFloat16.Parse(n.ToString(provider), NumberStyles.Float | NumberStyles.AllowThousands, provider),
+            (n, provider) => bFloat16.Parse(n.ToString(provider), provider),
+            values,
+            formatProviders);
+        Test((n, style) => bFloat16.Parse($"{n}", style, null), (n, style) => bFloat16.Parse($"{n}", style), values, floatingPointStyles);
+        Test(n => bFloat16.Parse($"{n}".AsSpan(), null), n => bFloat16.Parse($"{n}".AsSpan()), values);
+        Test(n => bFloat16.Parse($"{n}".AsUtf8Bytes(), null), n => bFloat16.Parse($"{n}".AsUtf8Bytes()), values);
+
+        Test<bFloat16, bFloat16, bool>(
+            (n, out result) => bFloat16.TryParse($"{n}", null, out result),
+            (n, out result) => bFloat16.TryParse($"{n}", out result),
+            values);
+        Test<bFloat16, bFloat16, bool>(
+            (n, out result) => bFloat16.TryParse($"{n}".AsSpan(), null, out result),
+            (n, out result) => bFloat16.TryParse($"{n}".AsSpan(), out result),
+            values);
+        Test<bFloat16, bFloat16, bool>(
+            (n, out result) => bFloat16.TryParse($"{n}".AsUtf8Bytes(), null, out result),
+            (n, out result) => bFloat16.TryParse($"{n}".AsUtf8Bytes(), out result),
+            values);
+        Test<bFloat16, IFormatProvider?, bFloat16, bool>(
+            (n, provider, out result) => bFloat16.TryParse(
+                n.ToString(provider),
+                NumberStyles.Float | NumberStyles.AllowThousands,
+                provider,
+                out result),
+            (n, provider, out result) => bFloat16.TryParse(n.ToString(provider), provider, out result),
+            values,
+            formatProviders);
+        Test<bFloat16, IFormatProvider?, bFloat16, bool>(
+            (n, provider, out result) => bFloat16.TryParse(
+                n.ToString(provider).AsSpan(),
+                NumberStyles.Float | NumberStyles.AllowThousands,
+                provider,
+                out result),
+            (n, provider, out result) => bFloat16.TryParse(n.ToString(provider).AsSpan(), provider, out result),
+            values,
+            formatProviders);
+        Test<bFloat16, IFormatProvider?, bFloat16, bool>(
+            (n, provider, out result) => bFloat16.TryParse(
+                n.ToString(provider).AsUtf8Bytes(),
+                NumberStyles.Float | NumberStyles.AllowThousands,
+                provider,
+                out result),
+            (n, provider, out result) => bFloat16.TryParse(n.ToString(provider).AsUtf8Bytes(), provider, out result),
+            values,
+            formatProviders);
+
+        Test(n => bFloat16.Round(n, 0), n => bFloat16.Round(n), values);
+        Test(n => bFloat16.Round(n, MidpointRounding.ToEven), n => bFloat16.Round(n), values);
+        Test((n, mode) => bFloat16.Round(n, 0, mode), (n, mode) => bFloat16.Round(n, mode), values, roundings);
+        Test((n, digits) => bFloat16.Round(n, digits, MidpointRounding.ToEven), (n, digits) => bFloat16.Round(n, digits), values, digitsValues);
+
+        DoNamedTest();
+    }
+
+    [Test]
+    [TestNet80]
+    [SuppressMessage("ReSharper", "ConvertClosureToMethodGroup")]
+    [SuppressMessage("ReSharper", "RedundantArgument")]
+    public void NFloat()
+    {
+        nFloat[] values =
+        [
+            0,
+            -0f,
+            1,
+            2,
+            -1,
+            -2,
+            1.2f,
+            -1.2f,
+            nFloat.MaxValue,
+            nFloat.MinValue,
+            nFloat.Epsilon,
+            nFloat.NaN,
+            nFloat.PositiveInfinity,
+            nFloat.NegativeInfinity,
+        ];
+        nFloat[] valuesForParsing = [..values.Except([nFloat.MinValue, nFloat.MaxValue])];
+
+        // redundant argument
+
+        Test(n => nFloat.Parse($"{n}", NumberStyles.Float | NumberStyles.AllowThousands), n => nFloat.Parse($"{n}"), valuesForParsing);
+        Test(n => nFloat.Parse($"{n}", null), n => nFloat.Parse($"{n}"), valuesForParsing);
+        Test(
+            (n, provider) => nFloat.Parse(n.ToString(provider), NumberStyles.Float | NumberStyles.AllowThousands, provider),
+            (n, provider) => nFloat.Parse(n.ToString(provider), provider),
+            valuesForParsing,
+            formatProviders);
+        Test((n, style) => nFloat.Parse($"{n}", style, null), (n, style) => nFloat.Parse($"{n}", style), valuesForParsing, floatingPointStyles);
+        Test(n => nFloat.Parse($"{n}".AsSpan(), null), n => nFloat.Parse($"{n}".AsSpan()), valuesForParsing);
+        Test(n => nFloat.Parse($"{n}".AsUtf8Bytes(), null), n => nFloat.Parse($"{n}".AsUtf8Bytes()), valuesForParsing);
+
+        Test<nFloat, nFloat, bool>(
+            (n, out result) => nFloat.TryParse($"{n}", null, out result),
+            (n, out result) => nFloat.TryParse($"{n}", out result),
+            valuesForParsing);
+        Test<nFloat, nFloat, bool>(
+            (n, out result) => nFloat.TryParse($"{n}".AsSpan(), null, out result),
+            (n, out result) => nFloat.TryParse($"{n}".AsSpan(), out result),
+            valuesForParsing);
+        Test<nFloat, nFloat, bool>(
+            (n, out result) => nFloat.TryParse($"{n}".AsUtf8Bytes(), null, out result),
+            (n, out result) => nFloat.TryParse($"{n}".AsUtf8Bytes(), out result),
+            valuesForParsing);
+        Test<nFloat, IFormatProvider?, nFloat, bool>(
+            (n, provider, out result) => nFloat.TryParse(
+                n.ToString(provider),
+                NumberStyles.Float | NumberStyles.AllowThousands,
+                provider,
+                out result),
+            (n, provider, out result) => nFloat.TryParse(n.ToString(provider), provider, out result),
+            valuesForParsing,
+            formatProviders);
+        Test<nFloat, IFormatProvider?, nFloat, bool>(
+            (n, provider, out result) => nFloat.TryParse(
+                n.ToString(provider).AsSpan(),
+                NumberStyles.Float | NumberStyles.AllowThousands,
+                provider,
+                out result),
+            (n, provider, out result) => nFloat.TryParse(n.ToString(provider).AsSpan(), provider, out result),
+            valuesForParsing,
+            formatProviders);
+        Test<nFloat, IFormatProvider?, nFloat, bool>(
+            (n, provider, out result) => nFloat.TryParse(
+                n.ToString(provider).AsUtf8Bytes(),
+                NumberStyles.Float | NumberStyles.AllowThousands,
+                provider,
+                out result),
+            (n, provider, out result) => nFloat.TryParse(n.ToString(provider).AsUtf8Bytes(), provider, out result),
+            valuesForParsing,
+            formatProviders);
+
+        Test(n => nFloat.Round(n, 0), n => nFloat.Round(n), values);
+        Test(n => nFloat.Round(n, MidpointRounding.ToEven), n => nFloat.Round(n), values);
+        Test((n, mode) => nFloat.Round(n, 0, mode), (n, mode) => nFloat.Round(n, mode), values, roundings);
+        Test((n, digits) => nFloat.Round(n, digits, MidpointRounding.ToEven), (n, digits) => nFloat.Round(n, digits), values, digitsValues);
 
         DoNamedTest();
     }

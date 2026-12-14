@@ -12,6 +12,8 @@ internal static class Extensions
             => value switch
             {
                 Half v => v.ToString(format),
+                BFloat16 v => v.ToString(format),
+                NFloat v => v.ToString(format),
                 Int128 v => v.ToString(format),
                 UInt128 v => v.ToString(format),
                 IFormattable formattable => formattable.ToString(format, null),
@@ -26,6 +28,8 @@ internal static class Extensions
             => value switch
             {
                 Half v => v.ToString(provider),
+                BFloat16 v => v.ToString(provider),
+                NFloat v => v.ToString(provider),
                 Int128 v => v.ToString(provider),
                 UInt128 v => v.ToString(provider),
                 IConvertible convertible => convertible.ToString(provider),
