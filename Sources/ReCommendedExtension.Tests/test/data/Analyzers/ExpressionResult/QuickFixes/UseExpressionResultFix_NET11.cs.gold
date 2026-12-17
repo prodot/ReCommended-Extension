@@ -1,0 +1,13 @@
+﻿using System;
+using System.Text;
+
+namespace Test
+{
+    public class ExpressionResults
+    {
+        public void ExpressionResult()
+        {
+            var result = ne{caret}w StringBuilder(10, 100);
+        }
+    }
+}

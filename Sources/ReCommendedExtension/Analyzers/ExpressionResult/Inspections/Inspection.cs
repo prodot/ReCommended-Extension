@@ -719,6 +719,25 @@ internal sealed record Inspection
         Message = $"The expression is always {nameof(TimeSpan)}.{nameof(TimeSpan.MaxValue)}.",
     };
 
+    public static Inspection NewStringBuilderAsSource { get; } = new()
+    {
+        TryGetReplacements =
+            (_, args, _)
+                => args is
+                [
+                    {
+                        Value: IObjectCreationExpression
+                        {
+                            TypeName: { Reference: var reference, TypeArgumentList: null or { TypeArguments: [] } },
+                        } objectCreationExpression,
+                    },
+                ]
+                && (reference.Resolve().DeclaredElement as ITypeElement).IsClrType(PredefinedType.STRING_BUILDER_FQN)
+                    ? new ExpressionResultReplacements { Main = objectCreationExpression.GetText() }
+                    : null,
+        Message = $"The expression is always the same as the passed {nameof(System.Text.StringBuilder)}.",
+    };
+
     public bool EnsureQualifierNotNull { get; init; }
 
     public bool EnsureFirstArgumentNotNull { get; init; }

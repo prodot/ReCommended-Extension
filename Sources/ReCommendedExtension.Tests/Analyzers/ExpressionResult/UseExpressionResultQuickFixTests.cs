@@ -27,4 +27,8 @@ public sealed class UseExpressionResultQuickFixTests : QuickFixTestBase<UseExpre
 
     [Test]
     public void UseExpressionResultFix_NonParenthesized_Unary() => DoNamedTest();
+
+    [Test]
+    [TestNet110]
+    public void UseExpressionResultFix_NET11() => DoNamedTest();
 }

@@ -1,0 +1,34 @@
+﻿using System;
+using System.Text;
+
+namespace Test
+{
+    public class ExpressionResults
+    {
+        public void ExpressionResult()
+        {
+            var result11 = |StringBuilder.MoveChunks(new StringBuilder())|(0);
+            var result12 = |StringBuilder.MoveChunks(new StringBuilder(10))|(1);
+            var result13 = |StringBuilder.MoveChunks(new StringBuilder(10, 100))|(2);
+            var result14 = |StringBuilder.MoveChunks(new StringBuilder("one"))|(3);
+            var result15 = |StringBuilder.MoveChunks(new StringBuilder("one", 1, 1, 10))|(4);
+        }
+
+        public void NoDetection(StringBuilder source)
+        {
+            var result11 = StringBuilder.MoveChunks(source);
+
+            StringBuilder.MoveChunks(new StringBuilder());
+            StringBuilder.MoveChunks(new StringBuilder(10));
+            StringBuilder.MoveChunks(new StringBuilder(10, 100));
+            StringBuilder.MoveChunks(new StringBuilder("one"));
+            StringBuilder.MoveChunks(new StringBuilder("one", 1, 1, 10));
+        }
+    }
+}
+---------------------------------------------------------
+(0): ReSharper Suggestion: The expression is always the same as the passed StringBuilder.
+(1): ReSharper Suggestion: The expression is always the same as the passed StringBuilder.
+(2): ReSharper Suggestion: The expression is always the same as the passed StringBuilder.
+(3): ReSharper Suggestion: The expression is always the same as the passed StringBuilder.
+(4): ReSharper Suggestion: The expression is always the same as the passed StringBuilder.

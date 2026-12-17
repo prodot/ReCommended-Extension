@@ -1,4 +1,5 @@
-﻿using JetBrains.ProjectModel.Properties.CSharp;
+﻿using System.Text;
+using JetBrains.ProjectModel.Properties.CSharp;
 using JetBrains.ReSharper.Feature.Services.Daemon;
 using JetBrains.ReSharper.Psi.CSharp;
 using JetBrains.ReSharper.TestFramework;
@@ -914,6 +915,39 @@ public sealed class ExpressionResultAnalyzerTests : CSharpAnalyzerTests
 
         Test(text => text.StartsWith(""), _ => true, values);
         Test((text, comparisonType) => text.StartsWith("", comparisonType), (_, _) => true, values, comparisons);
+
+        DoNamedTest();
+    }
+
+    [Test]
+    [TestNet110]
+    public void StringBuilder()
+    {
+        // expression result
+
+        static void TestMoveChunks(StringBuilder source)
+        {
+            var content = source.ToString();
+
+            var actual = System.Text.StringBuilder.MoveChunks(source);
+
+            Assert.AreEqual(source.Capacity, actual.Capacity);
+            Assert.AreEqual(source.MaxCapacity, actual.MaxCapacity);
+
+            Assert.IsTrue(source is []);
+            Assert.AreEqual(content, actual.ToString());
+        }
+
+        TestMoveChunks(new StringBuilder());
+        TestMoveChunks(new StringBuilder(0));
+        TestMoveChunks(new StringBuilder(10));
+        TestMoveChunks(new StringBuilder(10, 10));
+        TestMoveChunks(new StringBuilder(10, 100));
+        TestMoveChunks(new StringBuilder(null));
+        TestMoveChunks(new StringBuilder(""));
+        TestMoveChunks(new StringBuilder("one"));
+        TestMoveChunks(new StringBuilder("one", 10));
+        TestMoveChunks(new StringBuilder("one", 1, 1, 10));
 
         DoNamedTest();
     }

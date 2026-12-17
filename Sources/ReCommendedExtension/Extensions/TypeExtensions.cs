@@ -258,6 +258,11 @@ internal static class TypeExtensions
                     return "(Half)0"; // todo: use "nameof(Half)"
                 }
 
+                if (type.IsBFloat16())
+                {
+                    return "(BFloat16)0"; // todo: use "nameof(BFloat16)"
+                }
+
                 if (type.IsClrType(PredefinedType.CANCELLATION_TOKEN_FQN))
                 {
                     return $"{nameof(CancellationToken)}.{nameof(CancellationToken.None)}";

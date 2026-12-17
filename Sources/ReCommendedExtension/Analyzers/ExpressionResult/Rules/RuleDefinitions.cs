@@ -40,6 +40,7 @@ internal static class RuleDefinitions
         { PredefinedType.GUID_FQN, CreateGuidMembers() },
         { PredefinedType.CHAR_FQN, CreateCharMembers() },
         { PredefinedType.STRING_FQN, CreateStringMembers() },
+        { PredefinedType.STRING_BUILDER_FQN, CreateStringBuilderMembers() },
         { ClrTypeNames.Random, CreateRandomMembers() },
     };
 
@@ -864,6 +865,22 @@ internal static class RuleDefinitions
                     {
                         Signature = new MethodSignature { Parameters = [Parameter.String, Parameter.StringComparison] },
                         Inspections = [Inspection.EmptyStringToTrue with { EnsureQualifierNotNull = true }],
+                    },
+                ]
+            },
+        };
+
+    [Pure]
+    static Dictionary<string, IReadOnlyCollection<Member>> CreateStringBuilderMembers()
+        => new(StringComparer.Ordinal)
+        {
+            {
+                "MoveChunks", // todo: nameof(StringBuilder.MoveChunks) when available
+                [
+                    new Member
+                    {
+                        Signature = new MethodSignature { Parameters = [Parameter.StringBuilder], IsStatic = true },
+                        Inspections = [Inspection.NewStringBuilderAsSource],
                     },
                 ]
             },
