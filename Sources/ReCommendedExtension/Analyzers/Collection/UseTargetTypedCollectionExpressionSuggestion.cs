@@ -110,7 +110,7 @@ public sealed class UseTargetTypedCollectionExpressionSuggestion(string message)
                     if (declaredElement is ITypeParametersOwner typeParametersOwner)
                     {
                         highlighting.MethodReferenceToSetInferredTypeArguments.SetTypeArguments(
-                            [.. from typeParameter in typeParametersOwner.TypeParameters select substitution[typeParameter]]);
+                            [..from typeParameter in typeParametersOwner.TypeParameters select substitution[typeParameter]]);
                     }
                 }
 

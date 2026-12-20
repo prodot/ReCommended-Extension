@@ -953,7 +953,7 @@ public abstract record NumberInfo
         return constant.GetText();
     }
 
-    static NumberInfo<byte> Byte { get; } = new()
+    internal static NumberInfo<byte> Byte { get; } = new()
     {
         ClrTypeName = PredefinedType.BYTE_FQN,
         TypeCode = System.TypeCode.Byte,
@@ -970,12 +970,16 @@ public abstract record NumberInfo
         Cast = expression => expression.Cast("byte").GetText(),
         CastZero = _ => "(byte)0",
         IsZeroConstant = expression => TryGetByteConstant(expression, out _) == 0,
+        IsZeroOrOneConstant = expression => TryGetByteConstant(expression, out _) is 0 or 1,
         IsNonZeroConstant = expression => TryGetByteConstant(expression, out _) is { } and not 0,
+        IsMaxConstant = expression => TryGetByteConstant(expression, out _) == byte.MaxValue,
         AreEqualConstants = (a, b) => TryGetByteConstant(a, out _) is { } x && TryGetByteConstant(b, out _) is { } y && x == y,
+        AreEqualOrOneLessConstants =
+            (a, b) => TryGetByteConstant(a, out _) is { } x && TryGetByteConstant(b, out _) is { } y && (x == y || x < y && x == y - 1),
         AreMinMaxConstants = (a, b) => TryGetByteConstant(a, out _) == byte.MinValue && TryGetByteConstant(b, out _) == byte.MaxValue,
     };
 
-    static NumberInfo<sbyte> SByte { get; } = new()
+    internal static NumberInfo<sbyte> SByte { get; } = new()
     {
         ClrTypeName = PredefinedType.SBYTE_FQN,
         TypeCode = System.TypeCode.SByte,
@@ -992,12 +996,16 @@ public abstract record NumberInfo
         Cast = expression => expression.Cast("sbyte").GetText(),
         CastZero = _ => "(sbyte)0",
         IsZeroConstant = expression => TryGetSByteConstant(expression, out _) == 0,
+        IsZeroOrOneConstant = expression => TryGetSByteConstant(expression, out _) is 0 or 1,
         IsNonZeroConstant = expression => TryGetSByteConstant(expression, out _) is { } and not 0,
+        IsMaxConstant = expression => TryGetSByteConstant(expression, out _) == sbyte.MaxValue,
         AreEqualConstants = (a, b) => TryGetSByteConstant(a, out _) is { } x && TryGetSByteConstant(b, out _) is { } y && x == y,
+        AreEqualOrOneLessConstants =
+            (a, b) => TryGetSByteConstant(a, out _) is { } x && TryGetSByteConstant(b, out _) is { } y && (x == y || x < y && x == y - 1),
         AreMinMaxConstants = (a, b) => TryGetSByteConstant(a, out _) == sbyte.MinValue && TryGetSByteConstant(b, out _) == sbyte.MaxValue,
     };
 
-    static NumberInfo<short> Int16 { get; } = new()
+    internal static NumberInfo<short> Int16 { get; } = new()
     {
         ClrTypeName = PredefinedType.SHORT_FQN,
         TypeCode = System.TypeCode.Int16,
@@ -1014,12 +1022,16 @@ public abstract record NumberInfo
         Cast = expression => expression.Cast("short").GetText(),
         CastZero = _ => "(short)0",
         IsZeroConstant = expression => TryGetInt16Constant(expression, out _) == 0,
+        IsZeroOrOneConstant = expression => TryGetInt16Constant(expression, out _) is 0 or 1,
         IsNonZeroConstant = expression => TryGetInt16Constant(expression, out _) is { } and not 0,
+        IsMaxConstant = expression => TryGetInt16Constant(expression, out _) == short.MaxValue,
         AreEqualConstants = (a, b) => TryGetInt16Constant(a, out _) is { } x && TryGetInt16Constant(b, out _) is { } y && x == y,
+        AreEqualOrOneLessConstants =
+            (a, b) => TryGetInt16Constant(a, out _) is { } x && TryGetInt16Constant(b, out _) is { } y && (x == y || x < y && x == y - 1),
         AreMinMaxConstants = (a, b) => TryGetInt16Constant(a, out _) == short.MinValue && TryGetInt16Constant(b, out _) == short.MaxValue,
     };
 
-    static NumberInfo<ushort> UInt16 { get; } = new()
+    internal static NumberInfo<ushort> UInt16 { get; } = new()
     {
         ClrTypeName = PredefinedType.USHORT_FQN,
         TypeCode = System.TypeCode.UInt16,
@@ -1036,8 +1048,12 @@ public abstract record NumberInfo
         Cast = expression => expression.Cast("ushort").GetText(),
         CastZero = _ => "(ushort)0",
         IsZeroConstant = expression => TryGetUInt16Constant(expression, out _) == 0,
+        IsZeroOrOneConstant = expression => TryGetUInt16Constant(expression, out _) is 0 or 1,
         IsNonZeroConstant = expression => TryGetUInt16Constant(expression, out _) is { } and not 0,
+        IsMaxConstant = expression => TryGetUInt16Constant(expression, out _) == ushort.MaxValue,
         AreEqualConstants = (a, b) => TryGetUInt16Constant(a, out _) is { } x && TryGetUInt16Constant(b, out _) is { } y && x == y,
+        AreEqualOrOneLessConstants =
+            (a, b) => TryGetUInt16Constant(a, out _) is { } x && TryGetUInt16Constant(b, out _) is { } y && (x == y || x < y && x == y - 1),
         AreMinMaxConstants = (a, b) => TryGetUInt16Constant(a, out _) == ushort.MinValue && TryGetUInt16Constant(b, out _) == ushort.MaxValue,
     };
 
@@ -1058,12 +1074,16 @@ public abstract record NumberInfo
         Cast = expression => expression.Cast("int").GetText(),
         CastZero = _ => "0",
         IsZeroConstant = expression => TryGetInt32Constant(expression, out _) == 0,
+        IsZeroOrOneConstant = expression => TryGetInt32Constant(expression, out _) is 0 or 1,
         IsNonZeroConstant = expression => TryGetInt32Constant(expression, out _) is { } and not 0,
+        IsMaxConstant = expression => TryGetInt32Constant(expression, out _) == int.MaxValue,
         AreEqualConstants = (a, b) => TryGetInt32Constant(a, out _) is { } x && TryGetInt32Constant(b, out _) is { } y && x == y,
+        AreEqualOrOneLessConstants =
+            (a, b) => TryGetInt32Constant(a, out _) is { } x && TryGetInt32Constant(b, out _) is { } y && (x == y || x < y && x == y - 1),
         AreMinMaxConstants = (a, b) => TryGetInt32Constant(a, out _) == int.MinValue && TryGetInt32Constant(b, out _) == int.MaxValue,
     };
 
-    static NumberInfo<uint> UInt32 { get; } = new()
+    internal static NumberInfo<uint> UInt32 { get; } = new()
     {
         ClrTypeName = PredefinedType.UINT_FQN,
         TypeCode = System.TypeCode.UInt32,
@@ -1080,8 +1100,12 @@ public abstract record NumberInfo
         Cast = expression => expression.Cast("uint").GetText(),
         CastZero = _ => "0u",
         IsZeroConstant = expression => TryGetUInt32Constant(expression, out _) == 0,
+        IsZeroOrOneConstant = expression => TryGetUInt32Constant(expression, out _) is 0 or 1,
         IsNonZeroConstant = expression => TryGetUInt32Constant(expression, out _) is { } and not 0,
+        IsMaxConstant = expression => TryGetUInt32Constant(expression, out _) == uint.MaxValue,
         AreEqualConstants = (a, b) => TryGetUInt32Constant(a, out _) is { } x && TryGetUInt32Constant(b, out _) is { } y && x == y,
+        AreEqualOrOneLessConstants =
+            (a, b) => TryGetUInt32Constant(a, out _) is { } x && TryGetUInt32Constant(b, out _) is { } y && (x == y || x < y && x == y - 1),
         AreMinMaxConstants = (a, b) => TryGetUInt32Constant(a, out _) == uint.MinValue && TryGetUInt32Constant(b, out _) == uint.MaxValue,
     };
 
@@ -1102,8 +1126,12 @@ public abstract record NumberInfo
         Cast = expression => expression.Cast("long").GetText(),
         CastZero = _ => "0L",
         IsZeroConstant = expression => TryGetInt64Constant(expression, out _) == 0,
+        IsZeroOrOneConstant = expression => TryGetInt64Constant(expression, out _) is 0 or 1,
         IsNonZeroConstant = expression => TryGetInt64Constant(expression, out _) is { } and not 0,
+        IsMaxConstant = expression => TryGetInt64Constant(expression, out _) == long.MaxValue,
         AreEqualConstants = (a, b) => TryGetInt64Constant(a, out _) is { } x && TryGetInt64Constant(b, out _) is { } y && x == y,
+        AreEqualOrOneLessConstants =
+            (a, b) => TryGetInt64Constant(a, out _) is { } x && TryGetInt64Constant(b, out _) is { } y && (x == y || x < y && x == y - 1),
         AreMinMaxConstants = (a, b) => TryGetInt64Constant(a, out _) == long.MinValue && TryGetInt64Constant(b, out _) == long.MaxValue,
     };
 
@@ -1124,12 +1152,16 @@ public abstract record NumberInfo
         Cast = expression => expression.Cast("ulong").GetText(),
         CastZero = _ => "0ul",
         IsZeroConstant = expression => TryGetUInt64Constant(expression, out _) == 0,
+        IsZeroOrOneConstant = expression => TryGetUInt64Constant(expression, out _) is 0 or 1,
         IsNonZeroConstant = expression => TryGetUInt64Constant(expression, out _) is { } and not 0,
+        IsMaxConstant = expression => TryGetUInt64Constant(expression, out _) == ulong.MaxValue,
         AreEqualConstants = (a, b) => TryGetUInt64Constant(a, out _) is { } x && TryGetUInt64Constant(b, out _) is { } y && x == y,
+        AreEqualOrOneLessConstants =
+            (a, b) => TryGetUInt64Constant(a, out _) is { } x && TryGetUInt64Constant(b, out _) is { } y && (x == y || x < y && x == y - 1),
         AreMinMaxConstants = (a, b) => TryGetUInt64Constant(a, out _) == ulong.MinValue && TryGetUInt64Constant(b, out _) == ulong.MaxValue,
     };
 
-    static NumberInfo<Int128> Int128 { get; } = new()
+    internal static NumberInfo<Int128> Int128 { get; } = new()
     {
         ClrTypeName = PredefinedType.INT128_FQN,
         FormatSpecifiers =
@@ -1144,14 +1176,17 @@ public abstract record NumberInfo
         Cast = expression => expression.Cast("Int128").GetText(),
         CastZero = _ => "(Int128)0",
         IsZeroConstant = expression => TryGetInt128Constant(expression, out _) == 0,
+        IsZeroOrOneConstant = expression => TryGetInt128Constant(expression, out _) is var c && (c == 0 || c == 1),
         IsNonZeroConstant = expression => TryGetInt128Constant(expression, out _) is { } value && value != 0,
         AreEqualConstants = (a, b) => TryGetInt128Constant(a, out _) is { } x && TryGetInt128Constant(b, out _) is { } y && x == y,
-        AreMinMaxConstants =
-            (a, b) => TryGetInt128Constant(a, out _) == Extensions.NumberInfos.Int128.MinValue
-                && TryGetInt128Constant(b, out _) == Extensions.NumberInfos.Int128.MaxValue,
+        AreEqualOrOneLessConstants =
+            (a, b) => TryGetInt128Constant(a, out _) is { } x && TryGetInt128Constant(b, out _) is { } y && (x == y || x < y && x == y - 1),
+        AreMinMaxConstants = (a, b)
+            => TryGetInt128Constant(a, out _) == Extensions.NumberInfos.Int128.MinValue
+            && TryGetInt128Constant(b, out _) == Extensions.NumberInfos.Int128.MaxValue,
     };
 
-    static NumberInfo<UInt128> UInt128 { get; } = new()
+    internal static NumberInfo<UInt128> UInt128 { get; } = new()
     {
         ClrTypeName = PredefinedType.UINT128_FQN,
         FormatSpecifiers =
@@ -1166,14 +1201,16 @@ public abstract record NumberInfo
         Cast = expression => expression.Cast("UInt128").GetText(),
         CastZero = _ => "(UInt128)0",
         IsZeroConstant = expression => TryGetUInt128Constant(expression, out _) == 0,
+        IsZeroOrOneConstant = expression => TryGetUInt128Constant(expression, out _) is var c && (c == 0 || c == 1),
         IsNonZeroConstant = expression => TryGetUInt128Constant(expression, out _) is { } value && value != 0,
         AreEqualConstants = (a, b) => TryGetUInt128Constant(a, out _) is { } x && TryGetUInt128Constant(b, out _) is { } y && x == y,
-        AreMinMaxConstants =
-            (a, b) => TryGetUInt128Constant(a, out _) == NumberInfos.UInt128.MinValue
-                && TryGetUInt128Constant(b, out _) == NumberInfos.UInt128.MaxValue,
+        AreEqualOrOneLessConstants =
+            (a, b) => TryGetUInt128Constant(a, out _) is { } x && TryGetUInt128Constant(b, out _) is { } y && (x == y || x < y && x == y - 1),
+        AreMinMaxConstants = (a, b)
+            => TryGetUInt128Constant(a, out _) == NumberInfos.UInt128.MinValue && TryGetUInt128Constant(b, out _) == NumberInfos.UInt128.MaxValue,
     };
 
-    static NumberInfo<nint> IntPtr { get; } = new()
+    internal static NumberInfo<nint> IntPtr { get; } = new()
     {
         ClrTypeName = PredefinedType.INTPTR_FQN,
         FormatSpecifiers =
@@ -1187,11 +1224,14 @@ public abstract record NumberInfo
         Cast = expression => expression.Cast(expression.GetCSharpLanguageLevel() >= CSharpLanguageLevel.CSharp90 ? "nint" : "IntPtr").GetText(),
         CastZero = languageLevel => languageLevel >= CSharpLanguageLevel.CSharp90 ? "(nint)0" : "(IntPtr)0",
         IsZeroConstant = expression => TryGetIntPtrConstant(expression, out _) == 0,
+        IsZeroOrOneConstant = expression => TryGetIntPtrConstant(expression, out _) is 0 or 1,
         IsNonZeroConstant = expression => TryGetIntPtrConstant(expression, out _) is { } and not 0,
         AreEqualConstants = (a, b) => TryGetIntPtrConstant(a, out _) is { } x && TryGetIntPtrConstant(b, out _) is { } y && x == y,
+        AreEqualOrOneLessConstants = (a, b)
+            => TryGetIntPtrConstant(a, out _) is { } x && TryGetIntPtrConstant(b, out _) is { } y && (x == y || x < y && x == y - 1),
     };
 
-    static NumberInfo<nuint> UIntPtr { get; } = new()
+    internal static NumberInfo<nuint> UIntPtr { get; } = new()
     {
         ClrTypeName = PredefinedType.UINTPTR_FQN,
         FormatSpecifiers =
@@ -1205,8 +1245,11 @@ public abstract record NumberInfo
         Cast = expression => expression.Cast(expression.GetCSharpLanguageLevel() >= CSharpLanguageLevel.CSharp90 ? "nuint" : "UIntPtr").GetText(),
         CastZero = languageLevel => languageLevel >= CSharpLanguageLevel.CSharp90 ? "(nuint)0" : "(UIntPtr)0",
         IsZeroConstant = expression => TryGetUIntPtrConstant(expression, out _) == 0,
+        IsZeroOrOneConstant = expression => TryGetUIntPtrConstant(expression, out _) is 0 or 1,
         IsNonZeroConstant = expression => TryGetUIntPtrConstant(expression, out _) is { } and not 0,
         AreEqualConstants = (a, b) => TryGetUIntPtrConstant(a, out _) is { } x && TryGetUIntPtrConstant(b, out _) is { } y && x == y,
+        AreEqualOrOneLessConstants = (a, b)
+            => TryGetUIntPtrConstant(a, out _) is { } x && TryGetUIntPtrConstant(b, out _) is { } y && (x == y || x < y && x == y - 1),
     };
 
     internal static NumberInfo<decimal> Decimal { get; } = new()
@@ -1310,9 +1353,15 @@ public abstract record NumberInfo
 
     internal Func<ICSharpExpression?, bool>? IsZeroConstant { get; private init; }
 
+    internal Func<ICSharpExpression?, bool>? IsZeroOrOneConstant { get; private init; }
+
     internal Func<ICSharpExpression?, bool>? IsNonZeroConstant { get; private init; }
 
+    internal Func<ICSharpExpression?, bool>? IsMaxConstant { get; private init; }
+
     internal Func<ICSharpExpression?, ICSharpExpression?, bool>? AreEqualConstants { get; private init; }
+
+    internal Func<ICSharpExpression?, ICSharpExpression?, bool>? AreEqualOrOneLessConstants { get; private init; }
 
     internal Func<ICSharpExpression?, ICSharpExpression?, bool>? AreMinMaxConstants { get; private init; }
 

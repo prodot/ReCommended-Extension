@@ -1,25 +1,142 @@
 ﻿using System;
+using System.Numerics;
 
 namespace Test
 {
     public class Arguments
     {
-        public void RedundantArgument(Random r, int maxValueInt32, long maxValueInt64)
+        public void RedundantArgument(
+            Random r, 
+            int maxValueInt32, long maxValueInt64, 
+            byte maxValueByte, sbyte maxValueSByte, short maxValueInt16, ushort maxValueUInt16, uint maxValueUInt32, ulong maxValueUInt64,
+            Int128 maxValueInt128, UInt128 maxValueUInt128, nint maxValueIntPtr, nuint maxValueUIntPtr,
+            char maxValueChar)
         {
             var result11 = r.Next(|2_147_483_647|(0));
             var result12 = r.Next(|0|(1), maxValueInt32);
 
             var result21 = r.NextInt64(|long.MaxValue|(2));
             var result22 = r.NextInt64(|0|(3), maxValueInt64);
+
+            var result31 = r.NextInteger<byte>(|0xFF|(4));
+            var result32 = r.NextInteger(|byte.MaxValue|(5));
+            var result33 = r.NextInteger<byte>(|0|(6), maxValueByte);
+            var result34 = r.NextInteger(|(byte)0|(7), maxValueByte);
+
+            var result41 = r.NextInteger<sbyte>(|127|(8));
+            var result42 = r.NextInteger(|sbyte.MaxValue|(9));
+            var result43 = r.NextInteger<sbyte>(|0|(10), maxValueSByte);
+            var result44 = r.NextInteger(|(sbyte)0|(11), maxValueSByte);
+
+            var result51 = r.NextInteger<short>(|32_767|(12));
+            var result52 = r.NextInteger(|short.MaxValue|(13));
+            var result53 = r.NextInteger<short>(|0|(14), maxValueInt16);
+            var result54 = r.NextInteger(|(short)0|(15), maxValueInt16);
+
+            var result61 = r.NextInteger<ushort>(|65_535|(16));
+            var result62 = r.NextInteger(|ushort.MaxValue|(17));
+            var result63 = r.NextInteger<ushort>(|0|(18), maxValueUInt16);
+            var result64 = r.NextInteger(|(ushort)0|(19), maxValueUInt16);
+
+            var result71 = r.NextInteger<int>(|2_147_483_647|(20));
+            var result72 = r.NextInteger(|int.MaxValue|(21));
+            var result73 = r.NextInteger<int>(|0|(22), maxValueInt32);
+            var result74 = r.NextInteger(|0|(23), maxValueInt32);
+
+            var result81 = r.NextInteger<uint>(|4_294_967_295|(24));
+            var result82 = r.NextInteger(|uint.MaxValue|(25));
+            var result83 = r.NextInteger<uint>(|0|(26), maxValueUInt32);
+            var result84 = r.NextInteger(|0u|(27), maxValueUInt32);
+
+            var result91 = r.NextInteger<long>(|9_223_372_036_854_775_807|(28));
+            var result92 = r.NextInteger(|long.MaxValue|(29));
+            var result93 = r.NextInteger<long>(|0|(30), maxValueInt64);
+            var result94 = r.NextInteger(|0|(31), maxValueInt64);
+
+            var resultA1 = r.NextInteger<ulong>(|18_446_744_073_709_551_615|(32));
+            var resultA2 = r.NextInteger(|ulong.MaxValue|(33));
+            var resultA3 = r.NextInteger<ulong>(|0|(34), maxValueUInt64);
+            var resultA4 = r.NextInteger(|0ul|(35), maxValueUInt64);
+
+            var resultB1 = r.NextInteger<Int128>(|0|(36), maxValueInt128);
+            var resultB2 = r.NextInteger(|0|(37), maxValueInt128);
+
+            var resultC1 = r.NextInteger<UInt128>(|0|(38), maxValueUInt128);
+            var resultC2 = r.NextInteger(|0u|(39), maxValueUInt128);
+
+            var resultD1 = r.NextInteger<nint>(|0|(40), maxValueIntPtr);
+            var resultD2 = r.NextInteger(|0|(41), maxValueIntPtr);
+
+            var resultE1 = r.NextInteger<nuint>(|0|(42), maxValueUIntPtr);
+            var resultE2 = r.NextInteger(|0u|(43), maxValueUIntPtr);
+
+            var resultF1 = r.NextInteger<char>(|'\uffff'|(44));
+            var resultF2 = r.NextInteger(|char.MaxValue|(45));
+            var resultF3 = r.NextInteger<char>(|'\0'|(46), maxValueChar);
+            var resultF4 = r.NextInteger(|'\0'|(47), maxValueChar);
         }
 
-        public void NoDetection(Random r, int minValue, int maxValueInt32, long maxValueInt64)
+        public void NoDetection(
+            Random r, 
+            int maxValueInt32, long maxValueInt64,
+            byte maxValueByte, sbyte maxValueSByte, short maxValueInt16, ushort maxValueUInt16, uint maxValueUInt32, ulong maxValueUInt64,
+            Int128 maxValueInt128, UInt128 maxValueUInt128, nint maxValueIntPtr, nuint maxValueUIntPtr,
+            char maxValueChar)
         {
             var result11 = r.Next(maxValueInt32);
-            var result12 = r.Next(minValue, maxValueInt32);
+            var result12 = r.Next(1, maxValueInt32);
 
             var result21 = r.NextInt64(maxValueInt64);
-            var result22 = r.NextInt64(minValue, maxValueInt64);
+            var result22 = r.NextInt64(1, maxValueInt64);
+
+            var result31 = r.NextInteger<byte>(maxValueByte);
+            var result32 = r.NextInteger<byte>(1, maxValueByte);
+
+            var result41 = r.NextInteger<sbyte>(maxValueSByte);
+            var result42 = r.NextInteger<sbyte>(1, maxValueSByte);
+
+            var result51 = r.NextInteger<short>(maxValueInt16);
+            var result52 = r.NextInteger<short>(1, maxValueInt16);
+
+            var result61 = r.NextInteger<ushort>(maxValueUInt16);
+            var result62 = r.NextInteger<ushort>(1, maxValueUInt16);
+
+            var result71 = r.NextInteger<int>(maxValueInt32);
+            var result72 = r.NextInteger<int>(1, maxValueInt32);
+
+            var result81 = r.NextInteger<uint>(maxValueUInt32);
+            var result82 = r.NextInteger<uint>(1, maxValueUInt32);
+
+            var result91 = r.NextInteger<long>(maxValueInt64);
+            var result92 = r.NextInteger<long>(1, maxValueInt64);
+
+            var resultA1 = r.NextInteger<ulong>(maxValueUInt64);
+            var resultA2 = r.NextInteger<ulong>(1, maxValueUInt64);
+
+            var resultB1 = r.NextInteger<Int128>(maxValueInt128);
+            var resultB2 = r.NextInteger<Int128>(1, maxValueInt128);
+
+            var resultC1 = r.NextInteger<UInt128>(maxValueUInt128);
+            var resultC2 = r.NextInteger<UInt128>(1, maxValueUInt128);
+
+            var resultD1 = r.NextInteger<nint>(maxValueIntPtr);
+            var resultD2 = r.NextInteger<nint>(1, maxValueIntPtr);
+
+            var resultE1 = r.NextInteger<nuint>(maxValueUIntPtr);
+            var resultE2 = r.NextInteger<nuint>(1, maxValueUIntPtr);
+
+            var resultF1 = r.NextInteger<char>(maxValueChar);
+            var resultF2 = r.NextInteger<char>('a', maxValueChar);
+
+            var resultG1 = r.NextInteger<short>(sbyte.MaxValue);
+            var resultG2 = r.NextInteger<int>(short.MaxValue);
+            var resultG3 = r.NextInteger<long>(int.MaxValue);
+        }
+
+        public void NoDetection<T>(Random r, T maxValue) where T : IBinaryInteger<T>, IMinMaxValue<T>
+        {
+            var result1 = r.NextInteger(T.MaxValue);
+            var result2 = r.NextInteger(T.Zero, maxValue);
         }
     }
 }
@@ -28,3 +145,47 @@ namespace Test
 (1): ReSharper Dead Code: Passing 0 is redundant.
 (2): ReSharper Dead Code: Passing the long.MaxValue is redundant.
 (3): ReSharper Dead Code: Passing 0 is redundant.
+(4): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(5): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(6): ReSharper Dead Code: Passing 0 is redundant.
+(7): ReSharper Dead Code: Passing 0 is redundant.
+(8): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(9): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(10): ReSharper Dead Code: Passing 0 is redundant.
+(11): ReSharper Dead Code: Passing 0 is redundant.
+(12): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(13): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(14): ReSharper Dead Code: Passing 0 is redundant.
+(15): ReSharper Dead Code: Passing 0 is redundant.
+(16): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(17): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(18): ReSharper Dead Code: Passing 0 is redundant.
+(19): ReSharper Dead Code: Passing 0 is redundant.
+(20): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(21): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(22): ReSharper Dead Code: Passing 0 is redundant.
+(23): ReSharper Dead Code: Passing 0 is redundant.
+(24): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(25): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(26): ReSharper Dead Code: Passing 0 is redundant.
+(27): ReSharper Dead Code: Passing 0 is redundant.
+(28): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(29): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(30): ReSharper Dead Code: Passing 0 is redundant.
+(31): ReSharper Dead Code: Passing 0 is redundant.
+(32): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(33): ReSharper Dead Code: Passing the integer MaxValue is redundant.
+(34): ReSharper Dead Code: Passing 0 is redundant.
+(35): ReSharper Dead Code: Passing 0 is redundant.
+(36): ReSharper Dead Code: Passing 0 is redundant.
+(37): ReSharper Dead Code: Passing 0 is redundant.
+(38): ReSharper Dead Code: Passing 0 is redundant.
+(39): ReSharper Dead Code: Passing 0 is redundant.
+(40): ReSharper Dead Code: Passing 0 is redundant.
+(41): ReSharper Dead Code: Passing 0 is redundant.
+(42): ReSharper Dead Code: Passing 0 is redundant.
+(43): ReSharper Dead Code: Passing 0 is redundant.
+(44): ReSharper Dead Code: Passing the char.MaxValue is redundant.
+(45): ReSharper Dead Code: Passing the char.MaxValue is redundant.
+(46): ReSharper Dead Code: Passing '\0' is redundant.
+(47): ReSharper Dead Code: Passing '\0' is redundant.

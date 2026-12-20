@@ -945,6 +945,29 @@ internal static class RuleDefinitions
                     },
                 ]
             },
+            {
+                "NextInteger", // todo: nameof(Random.NextInteger) when available
+                [
+                    new Member
+                    {
+                        Signature = new MethodSignature { Parameters = [Parameter.T], GenericParametersCount = 1 },
+                        Inspections =
+                        [
+                            Inspection.IntegerZeroOrOneToZero with { EnsureQualifierNotNull = true },
+                            Inspection.CharZeroOrOneToZero with { EnsureQualifierNotNull = true },
+                        ],
+                    },
+                    new Member
+                    {
+                        Signature = new MethodSignature { Parameters = [Parameter.T, Parameter.T], GenericParametersCount = 1 },
+                        Inspections =
+                        [
+                            Inspection.IntegerValueValueOrValueNextValueToValue with { EnsureQualifierNotNull = true },
+                            Inspection.CharValueValueOrValueNextValueToValue with { EnsureQualifierNotNull = true },
+                        ],
+                    },
+                ]
+            },
         };
 
     [Pure]

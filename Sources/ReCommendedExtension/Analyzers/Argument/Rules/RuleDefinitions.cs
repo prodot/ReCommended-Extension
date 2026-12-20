@@ -3058,6 +3058,28 @@ internal static class RuleDefinitions
                     },
                 ]
             },
+            {
+                "NextInteger", // todo: nameof(Random.NextInteger) when available
+                [
+                    new Member
+                    {
+                        Signature = new MethodSignature { Parameters = [Parameter.T], GenericParametersCount = 1 },
+                        Inspections =
+                        [
+                            RedundantArgument.MaxValueInteger with { ParameterIndex = 0 },
+                            RedundantArgument.MaxValueChar with { ParameterIndex = 0 },
+                        ],
+                    },
+                    new Member
+                    {
+                        Signature = new MethodSignature { Parameters = [Parameter.T, Parameter.T], GenericParametersCount = 1 },
+                        Inspections =
+                        [
+                            RedundantArgument.ZeroInteger with { ParameterIndex = 0 }, RedundantArgument.ZeroChar with { ParameterIndex = 0 },
+                        ],
+                    },
+                ]
+            },
         };
 
     [Pure]

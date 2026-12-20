@@ -955,8 +955,9 @@ public sealed class ExpressionResultAnalyzerTests : CSharpAnalyzerTests
     [Test]
     [CSharpLanguageLevel(CSharpLanguageLevel.CSharp120)]
     [NullableContext(NullableContextKind.Enable)]
-    [TestNet100]
+    [TestNet110]
     [SuppressMessage("ReSharper", "UseExpressionResult")]
+    [SuppressMessage("ReSharper", "RedundantTypeArgumentsOfMethod")]
     public void Random()
     {
         // expression result
@@ -976,6 +977,43 @@ public sealed class ExpressionResultAnalyzerTests : CSharpAnalyzerTests
         TestRandom(random => random.NextInt64(1), _ => 0);
         TestRandom(random => random.NextInt64(10, 10), _ => 10);
         TestRandom(random => random.NextInt64(10, 11), _ => 10);
+
+        TestRandom(random => random.NextInteger<byte>(0), _ => 0);
+        TestRandom(random => random.NextInteger<sbyte>(0), _ => 0);
+        TestRandom(random => random.NextInteger<short>(0), _ => 0);
+        TestRandom(random => random.NextInteger<ushort>(0), _ => 0);
+        TestRandom(random => random.NextInteger<int>(0), _ => 0);
+        TestRandom(random => random.NextInteger<uint>(0), _ => 0u);
+        TestRandom(random => random.NextInteger<long>(0), _ => 0);
+        TestRandom(random => random.NextInteger<ulong>(0), _ => 0ul);
+        TestRandom(random => random.NextInteger<char>('\0'), _ => '\0');
+        TestRandom(random => random.NextInteger<byte>(1), _ => 0);
+        TestRandom(random => random.NextInteger<sbyte>(1), _ => 0);
+        TestRandom(random => random.NextInteger<short>(1), _ => 0);
+        TestRandom(random => random.NextInteger<ushort>(1), _ => 0);
+        TestRandom(random => random.NextInteger<int>(1), _ => 0);
+        TestRandom(random => random.NextInteger<uint>(1), _ => 0u);
+        TestRandom(random => random.NextInteger<long>(1), _ => 0);
+        TestRandom(random => random.NextInteger<ulong>(1), _ => 0ul);
+        TestRandom(random => random.NextInteger<char>('\u0001'), _ => '\0');
+        TestRandom(random => random.NextInteger<byte>(10, 10), _ => 10);
+        TestRandom(random => random.NextInteger<sbyte>(10, 10), _ => 10);
+        TestRandom(random => random.NextInteger<short>(10, 10), _ => 10);
+        TestRandom(random => random.NextInteger<ushort>(10, 10), _ => 10);
+        TestRandom(random => random.NextInteger<int>(10, 10), _ => 10);
+        TestRandom(random => random.NextInteger<uint>(10, 10), _ => 10u);
+        TestRandom(random => random.NextInteger<long>(10, 10), _ => 10);
+        TestRandom(random => random.NextInteger<ulong>(10, 10), _ => 10ul);
+        TestRandom(random => random.NextInteger<char>('a', 'a'), _ => 'a');
+        TestRandom(random => random.NextInteger<byte>(10, 11), _ => 10);
+        TestRandom(random => random.NextInteger<sbyte>(10, 11), _ => 10);
+        TestRandom(random => random.NextInteger<short>(10, 11), _ => 10);
+        TestRandom(random => random.NextInteger<ushort>(10, 11), _ => 10);
+        TestRandom(random => random.NextInteger<int>(10, 11), _ => 10);
+        TestRandom(random => random.NextInteger<uint>(10, 11), _ => 10u);
+        TestRandom(random => random.NextInteger<long>(10, 11), _ => 10);
+        TestRandom(random => random.NextInteger<ulong>(10, 11), _ => 10ul);
+        TestRandom(random => random.NextInteger<char>('a', 'b'), _ => 'a');
 
         DoNamedTest();
     }

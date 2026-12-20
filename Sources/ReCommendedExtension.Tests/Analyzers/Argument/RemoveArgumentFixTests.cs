@@ -25,4 +25,16 @@ public sealed class RemoveArgumentFixTests : QuickFixTestBase<RedundantArgumentH
 
     [Test]
     public void RemoveArgument_OutOfOrder() => DoNamedTest();
+
+    [Test]
+    [TestNet110]
+    public void RemoveArgument_Inferred() => DoNamedTest();
+
+    [Test]
+    [TestNet110]
+    public void RemoveArgument_Inferred2() => DoNamedTest();
+
+    [Test]
+    [TestNet110]
+    public void RemoveArgument_Inferred3() => DoNamedTest();
 }

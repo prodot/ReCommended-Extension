@@ -345,6 +345,28 @@ internal sealed record Inspection
         Message = "The expression is always 0.",
     };
 
+    public static Inspection IntegerZeroOrOneToZero { get; } = new()
+    {
+        TryGetReplacements = (_, args, context) => args is [{ Value: { } value }]
+            && value.TryGetTargetType(false) is { } targetType
+            && NumberInfo.TryGet(targetType) is { IsZeroOrOneConstant: { }, CastZero: { } } numberInfo
+            && numberInfo.IsZeroOrOneConstant(value)
+                ? new ExpressionResultReplacements { Main = numberInfo.CastZero(context.LanguageVersion) }
+                : null,
+        Message = "The expression is always 0.",
+    };
+
+    public static Inspection CharZeroOrOneToZero { get; } = new()
+    {
+        TryGetReplacements = (_, args, context) => args is [{ Value: { } value }]
+            && value.TryGetTargetType(false) is { } targetType
+            && targetType.IsChar()
+            && value.AsCharConstant is '\0' or '\u0001'
+                ? new ExpressionResultReplacements { Main = @"'\0'" }
+                : null,
+        Message = @"The expression is always '\0'.",
+    };
+
     public static Inspection Int32ValueValueOrValueNextValueToValue { get; } = new()
     {
         TryGetReplacements = (_, args, context)
@@ -367,6 +389,30 @@ internal sealed record Inspection
                 {
                     Main = NumberInfo.Int64.GetReplacementFromArgument(context.TryGetTargetType(false), minValueArg.Value),
                 }
+                : null,
+        Message = "The expression is the same as the first argument.",
+    };
+
+    public static Inspection IntegerValueValueOrValueNextValueToValue { get; } = new()
+    {
+        TryGetReplacements = (_, args, _) => args is [{ Value: var minArgValue }, { Value: var maxArgValue }]
+            && minArgValue.TryGetTargetType(false) is { } targetType
+            && NumberInfo.TryGet(targetType) is { AreEqualOrOneLessConstants: { } } numberInfo
+            && numberInfo.AreEqualOrOneLessConstants(minArgValue, maxArgValue)
+                ? new ExpressionResultReplacements { Main = numberInfo.GetReplacementFromArgument(targetType, minArgValue) }
+                : null,
+        Message = "The expression is the same as the first argument.",
+    };
+
+    public static Inspection CharValueValueOrValueNextValueToValue { get; } = new()
+    {
+        TryGetReplacements = (_, args, _) => args is [{ Value: var minArgValue }, { Value: var maxArgValue }]
+            && minArgValue.TryGetTargetType(false) is { } targetType
+            && targetType.IsChar()
+            && minArgValue.AsCharConstant is { } minChar
+            && maxArgValue.AsCharConstant is { } maxChar
+            && (minChar == maxChar || minChar < maxChar && minChar == maxChar - 1)
+                ? new ExpressionResultReplacements { Main = minArgValue.GetText() }
                 : null,
         Message = "The expression is the same as the first argument.",
     };

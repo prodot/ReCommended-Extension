@@ -27,6 +27,16 @@ public readonly record struct UInt128 : IFormattable // todo: remove when availa
 
     public static implicit operator UInt128(ulong value) => new(0, value);
 
+    public static UInt128 operator -(UInt128 x, UInt128 y)
+    {
+        var lower = x.lower - y.lower;
+        var borrow = lower > x.lower ? 1ul : 0ul;
+
+        var upper = x.upper - y.upper - borrow;
+
+        return new UInt128(upper, lower);
+    }
+
     public static bool operator <(UInt128 x, UInt128 y) => x.upper < y.upper || x.upper == y.upper && x.lower < y.lower;
 
     public static bool operator <=(UInt128 x, UInt128 y) => x.upper < y.upper || x.upper == y.upper && x.lower <= y.lower;

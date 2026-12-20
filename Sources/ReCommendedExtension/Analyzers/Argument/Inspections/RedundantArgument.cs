@@ -1,7 +1,9 @@
 ﻿using System.Globalization;
+using JetBrains.ReSharper.Psi;
 using JetBrains.ReSharper.Psi.CSharp.Tree;
 using JetBrains.ReSharper.Psi.Tree;
 using ReCommendedExtension.Extensions;
+using ReCommendedExtension.Extensions.NumberInfos;
 
 namespace ReCommendedExtension.Analyzers.Argument.Inspections;
 
@@ -40,6 +42,20 @@ internal closed record RedundantArgument : Inspection
         Condition = arg => arg.Value.AsInt64Constant == 0, Message = "Passing 0 is redundant.",
     };
 
+    public static RedundantArgumentByPosition ZeroInteger { get; } = new()
+    {
+        Condition = arg => arg.Value?.TryGetTargetType(false) is { } targetType
+            && NumberInfo.TryGet(targetType) is { IsZeroConstant: { } } numberInfo
+            && numberInfo.IsZeroConstant(arg.Value),
+        Message = "Passing 0 is redundant.",
+    };
+
+    public static RedundantArgumentByPosition ZeroChar { get; } = new()
+    {
+        Condition = arg => arg.Value?.TryGetTargetType(false) is { } targetType && targetType.IsChar() && arg.Value.AsCharConstant == '\0',
+        Message = @"Passing '\0' is redundant.",
+    };
+
     public static RedundantArgumentByPosition SpaceChar { get; } = new()
     {
         Condition = arg => arg.Value.AsCharConstant == ' ', Message = "Passing ' ' is redundant.",
@@ -53,6 +69,21 @@ internal closed record RedundantArgument : Inspection
     public static RedundantArgumentByPosition MaxValueInt64 { get; } = new()
     {
         Condition = arg => arg.Value.AsInt64Constant == long.MaxValue, Message = $"Passing the long.{nameof(long.MaxValue)} is redundant.",
+    };
+
+    public static RedundantArgumentByPosition MaxValueInteger { get; } = new()
+    {
+        Condition = arg => arg.Value?.TryGetTargetType(false) is { } targetType
+            && NumberInfo.TryGet(targetType) is { IsMaxConstant: { } } numberInfo
+            && numberInfo.IsMaxConstant(arg.Value),
+        Message = "Passing the integer MaxValue is redundant.", // todo: nameof(IMinMaxValue<>.MaxValue) when available
+    };
+
+    public static RedundantArgumentByPosition MaxValueChar { get; } = new()
+    {
+        Condition = arg
+            => arg.Value?.TryGetTargetType(false) is { } targetType && targetType.IsChar() && arg.Value.AsCharConstant == char.MaxValue,
+        Message = $"Passing the char.{nameof(char.MaxValue)} is redundant.",
     };
 
     public static RedundantArgumentByPosition NumberStylesInteger { get; } = new()

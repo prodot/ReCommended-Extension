@@ -3297,8 +3297,9 @@ public sealed class ArgumentAnalyzerTests : CSharpAnalyzerTests
     }
 
     [Test]
-    [TestNet60]
+    [TestNet110]
     [SuppressMessage("ReSharper", "RedundantArgument")]
+    [SuppressMessage("ReSharper", "RedundantTypeArgumentsOfMethod")]
     public void Random()
     {
         // redundant argument
@@ -3308,6 +3309,25 @@ public sealed class ArgumentAnalyzerTests : CSharpAnalyzerTests
 
         TestRandom(random => random.NextInt64(long.MaxValue), random => random.NextInt64());
         TestRandom(random => random.NextInt64(0, 10), random => random.NextInt64(10));
+
+        TestRandom(random => random.NextInteger(byte.MaxValue), random => random.NextInteger<byte>());
+        TestRandom(random => random.NextInteger(sbyte.MaxValue), random => random.NextInteger<sbyte>());
+        TestRandom(random => random.NextInteger(short.MaxValue), random => random.NextInteger<short>());
+        TestRandom(random => random.NextInteger(ushort.MaxValue), random => random.NextInteger<ushort>());
+        TestRandom(random => random.NextInteger(int.MaxValue), random => random.NextInteger<int>());
+        TestRandom(random => random.NextInteger(uint.MaxValue), random => random.NextInteger<uint>());
+        TestRandom(random => random.NextInteger(long.MaxValue), random => random.NextInteger<long>());
+        TestRandom(random => random.NextInteger(ulong.MaxValue), random => random.NextInteger<ulong>());
+        TestRandom(random => random.NextInteger(char.MaxValue), random => random.NextInteger<char>());
+        TestRandom(random => random.NextInteger<byte>(0, 10), random => random.NextInteger<byte>(10));
+        TestRandom(random => random.NextInteger<sbyte>(0, 10), random => random.NextInteger<sbyte>(10));
+        TestRandom(random => random.NextInteger<short>(0, 10), random => random.NextInteger<short>(10));
+        TestRandom(random => random.NextInteger<ushort>(0, 10), random => random.NextInteger<ushort>(10));
+        TestRandom(random => random.NextInteger<int>(0, 10), random => random.NextInteger<int>(10));
+        TestRandom(random => random.NextInteger<uint>(0, 10), random => random.NextInteger<uint>(10));
+        TestRandom(random => random.NextInteger<long>(0, 10), random => random.NextInteger<long>(10));
+        TestRandom(random => random.NextInteger<ulong>(0, 10), random => random.NextInteger<ulong>(10));
+        TestRandom(random => random.NextInteger<char>('\0', 'a'), random => random.NextInteger<char>('a'));
 
         DoNamedTest();
     }
