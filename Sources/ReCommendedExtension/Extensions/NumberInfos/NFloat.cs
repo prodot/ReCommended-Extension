@@ -15,18 +15,6 @@ namespace ReCommendedExtension.Extensions.NumberInfos;
 /// </remarks>
 public readonly record struct NFloat : IFormattable // todo: remove when available (used mostly for testing)
 {
-    public static NFloat Epsilon => new(NativeType.Epsilon);
-
-    public static NFloat PositiveInfinity => new(NativeType.PositiveInfinity);
-
-    public static NFloat NegativeInfinity => new(NativeType.NegativeInfinity);
-
-    public static NFloat NaN => new(NativeType.NaN);
-
-    public static NFloat MinValue => new(NativeType.MinValue);
-
-    public static NFloat MaxValue => new(NativeType.MaxValue);
-
     [SuppressMessage("ReSharper", "RedundantCast", Justification = "Cast must be used here when another native type is active.")]
     public static implicit operator NFloat(byte value) => new((NativeType)value);
 
@@ -78,52 +66,17 @@ public readonly record struct NFloat : IFormattable // todo: remove when availab
     [SuppressMessage("ReSharper", "UseSymbolAlias", Justification = "The non-aliased type must be used here.")]
     public static implicit operator double(NFloat value) => value.value;
 
-    [Pure]
-    public static NFloat Parse(string s) => Parse(s, NumberStyles.Float | NumberStyles.AllowThousands, null);
-
-    [Pure]
-    public static NFloat Parse(string s, NumberStyles style) => Parse(s, style, null);
-
-    [Pure]
-    public static NFloat Parse(string s, IFormatProvider? provider) => Parse(s, NumberStyles.Float | NumberStyles.AllowThousands, provider);
-
-    [Pure]
-    public static NFloat Parse(string s, NumberStyles style, IFormatProvider? provider) => new(NativeType.Parse(s, style, provider));
-
-    [Pure]
-    public static bool TryParse([NotNullWhen(true)] string? s, out NFloat result)
-        => TryParse(s, NumberStyles.Float | NumberStyles.AllowThousands, null, out result);
-
-    [Pure]
-    public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, out NFloat result)
-        => TryParse(s, NumberStyles.Float | NumberStyles.AllowThousands, provider, out result);
-
-    [Pure]
-    public static bool TryParse([NotNullWhen(true)] string? s, NumberStyles style, IFormatProvider? provider, out NFloat result)
-    {
-        if (NativeType.TryParse(s, style, provider, out var value))
-        {
-            result = new NFloat(value);
-            return true;
-        }
-
-        result = default;
-        return false;
-    }
-
-    public static int Size => sizeof(NativeType);
-
     readonly NativeType value;
 
     [SuppressMessage("ReSharper", "UseSymbolAlias", Justification = "The non-aliased type must be used here.")]
-    [SuppressMessage("ReSharper", "UnusedMember.Local", Justification = "The constructor is used when another native type is active.")]
-    NFloat(float value) => this.value = value;
+    [SuppressMessage("ReSharper", "UnusedMember.Global", Justification = "The constructor is used when another native type is active.")]
+    public NFloat(float value) => this.value = value;
 
+    [SuppressMessage("ReSharper", "MemberCanBePrivate.Global", Justification = "The constructor is used when another native type is active.")]
     [SuppressMessage("ReSharper", "UseSymbolAlias", Justification = "The non-aliased type must be used here.")]
     [SuppressMessage("ReSharper", "UnusedMember.Local", Justification = "The constructor is used when another native type is active.")]
     [SuppressMessage("ReSharper", "RedundantCast", Justification = "Cast must be used here when another native type is active.")]
-    NFloat(double value) => this.value = (NativeType)value;
-
+    public NFloat(double value) => this.value = (NativeType)value;
 
     public override int GetHashCode() => value.GetHashCode();
 

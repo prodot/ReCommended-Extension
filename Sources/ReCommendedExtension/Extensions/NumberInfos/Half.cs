@@ -9,18 +9,6 @@ namespace ReCommendedExtension.Extensions.NumberInfos;
 /// </remarks>
 public readonly record struct Half : IFormattable // todo: remove when available (used mostly for testing)
 {
-    public static Half Epsilon => new(0x0001);
-
-    public static Half PositiveInfinity => new(0x7C00);
-
-    public static Half NegativeInfinity => new(0xFC00);
-
-    public static Half NaN => new(0xFE00);
-
-    public static Half MinValue => new(0xFBFF);
-
-    public static Half MaxValue => new(0x7BFF);
-
     public static implicit operator Half(byte value) => (Half)(float)value;
 
     public static implicit operator Half(sbyte value) => (Half)(float)value;
@@ -107,42 +95,9 @@ public readonly record struct Half : IFormattable // todo: remove when available
     [Pure]
     static bool IsNaN(Half value) => ((uint)value.bits & ~0x8000) > 0x7C00;
 
-    [Pure]
-    public static Half Parse(string s) => Parse(s, NumberStyles.Float | NumberStyles.AllowThousands, null);
-
-    [Pure]
-    public static Half Parse(string s, NumberStyles style) => Parse(s, style, null);
-
-    [Pure]
-    public static Half Parse(string s, IFormatProvider? provider) => Parse(s, NumberStyles.Float | NumberStyles.AllowThousands, provider);
-
-    [Pure]
-    public static Half Parse(string s, NumberStyles style, IFormatProvider? provider) => (Half)float.Parse(s, style, provider);
-
-    [Pure]
-    public static bool TryParse([NotNullWhen(true)] string? s, out Half result)
-        => TryParse(s, NumberStyles.Float | NumberStyles.AllowThousands, null, out result);
-
-    [Pure]
-    public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, out Half result)
-        => TryParse(s, NumberStyles.Float | NumberStyles.AllowThousands, provider, out result);
-
-    [Pure]
-    public static bool TryParse([NotNullWhen(true)] string? s, NumberStyles style, IFormatProvider? provider, out Half result)
-    {
-        if (float.TryParse(s, style, provider, out var value))
-        {
-            result = (Half)value;
-            return true;
-        }
-
-        result = default;
-        return false;
-    }
-
     readonly ushort bits;
 
-    Half(ushort bits) => this.bits = bits;
+    public Half(ushort bits) => this.bits = bits;
 
     public override int GetHashCode()
     {
