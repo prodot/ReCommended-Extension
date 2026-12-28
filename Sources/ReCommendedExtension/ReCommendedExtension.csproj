@@ -13,7 +13,7 @@
         <FileVersion>8.3.23</FileVersion>
         <Version>$(FileVersion).0</Version>
 
-        <ReSharperSdkVersion>2026.3.2</ReSharperSdkVersion>
+        <ReSharperSdkVersion>2026.3.2.1</ReSharperSdkVersion>
 
         <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     </PropertyGroup>
