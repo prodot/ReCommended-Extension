@@ -23,6 +23,25 @@ public sealed class FormatterAnalyzerTests : CSharpAnalyzerTests
 {
     readonly IFormatProvider?[] formatProviders = [null, CultureInfo.InvariantCulture, new CultureInfo("en-US"), new CultureInfo("de-DE")];
 
+    public FormatterAnalyzerTests()
+    {
+        int128.FormattableToString = MissingInt128Methods.ToString;
+        uint128.FormattableToString = MissingUInt128Methods.ToString;
+    }
+
+    public override void TestFixtureTearDown()
+    {
+        try
+        {
+            int128.FormattableToString = null;
+            uint128.FormattableToString = null;
+        }
+        finally
+        {
+            base.TestFixtureTearDown();
+        }
+    }
+
     protected override string RelativeTestDataPath => @"Analyzers\Formatter";
 
     protected override bool UseHighlighting(IHighlighting highlighting)
@@ -919,9 +938,9 @@ public sealed class FormatterAnalyzerTests : CSharpAnalyzerTests
             (sbyte)2,
             -1,
             -2,
-            (half)(-0f),
-            (half)1.2f,
-            (half)(-1.2f),
+            half.FromSingle(-0f),
+            half.FromSingle(1.2f),
+            half.FromSingle(-1.2f),
             half.MaxValue,
             half.MinValue,
             half.Epsilon,
@@ -957,9 +976,9 @@ public sealed class FormatterAnalyzerTests : CSharpAnalyzerTests
             (sbyte)2,
             -1,
             -2,
-            (bFloat16)(-0f),
-            (bFloat16)1.2f,
-            (bFloat16)(-1.2f),
+            bFloat16.FromSingle(-0f),
+            bFloat16.FromSingle(1.2f),
+            bFloat16.FromSingle(-1.2f),
             bFloat16.MaxValue,
             bFloat16.MinValue,
             bFloat16.Epsilon,

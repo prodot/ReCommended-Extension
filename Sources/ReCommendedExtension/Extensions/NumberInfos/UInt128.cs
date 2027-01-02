@@ -1,20 +1,13 @@
 ﻿using System.ComponentModel;
 using System.Globalization;
-using System.Numerics;
-using System.Text;
 
 namespace ReCommendedExtension.Extensions.NumberInfos;
 
-/// <remarks>
-/// Original code from <see href="https://github.com/dotnet/dotnet"/><para/>
-/// License: MIT<para/>
-/// Copyright (c) .NET Foundation and Contributors
-/// </remarks>
 public readonly record struct UInt128 : IFormattable // todo: remove when available (used mostly for testing)
 {
-    internal static UInt128 MinValue => new(0, 0);
+    public static UInt128 MinValue => new(0, 0);
 
-    public static UInt128 MaxValue => new(0xFFFF_FFFF_FFFF_FFFF, 0xFFFF_FFFF_FFFF_FFFF);
+    public static UInt128 MaxValue => new(ulong.MaxValue, ulong.MaxValue);
 
     public static explicit operator UInt128(int value)
     {
@@ -22,18 +15,23 @@ public readonly record struct UInt128 : IFormattable // todo: remove when availa
         return new UInt128(unchecked((ulong)(lower >> 63)), unchecked((ulong)lower));
     }
 
-    public static implicit operator UInt128(long value) => new(unchecked((ulong)(value >> 63)), unchecked((ulong)value));
+    public static implicit operator UInt128(byte value) => new(0, value);
+
+    public static implicit operator UInt128(ushort value) => new(0, value);
 
     public static implicit operator UInt128(uint value) => new(0, value);
 
     public static implicit operator UInt128(ulong value) => new(0, value);
 
+    public static implicit operator UInt128(nuint value) => (ulong)value;
+
+    public static implicit operator UInt128(char value) => new(0, value);
+
     public static UInt128 operator -(UInt128 x, UInt128 y)
     {
-        var lower = x.lower - y.lower;
-        var borrow = lower > x.lower ? 1ul : 0ul;
-
-        var upper = x.upper - y.upper - borrow;
+        var lower = unchecked(x.lower - y.lower);
+        var borrow = x.lower < y.lower ? 1ul : 0ul;
+        var upper = unchecked(x.upper - y.upper - borrow);
 
         return new UInt128(upper, lower);
     }
@@ -50,9 +48,6 @@ public readonly record struct UInt128 : IFormattable // todo: remove when availa
         this.lower = lower;
         this.upper = upper;
     }
-
-    [Pure]
-    public BigInteger ToBigInteger() => (BigInteger)upper << 64 | lower;
 
     [EditorBrowsable(EditorBrowsableState.Never)]
     public void Deconstruct(out ulong upper, out ulong lower)
@@ -73,29 +68,11 @@ public readonly record struct UInt128 : IFormattable // todo: remove when availa
     [Pure]
     public string ToString(IFormatProvider? provider) => ToString(null, provider);
 
-    public string ToString(string? format, IFormatProvider? provider)
+    public string ToString(string? format, IFormatProvider? provider) => FormattableToString?.Invoke(this, format, provider) ?? "";
+
+    public static Func<UInt128, string?, IFormatProvider?, string>? FormattableToString
     {
-        if (upper == 0)
-        {
-            return lower.ToString(format, provider);
-        }
-
-        var value = ToBigInteger();
-
-        var s = format is { } ? value.ToString(format, provider) ?? value.ToString(provider) : value.ToString(provider);
-
-        if (format is ['G' or 'g' or 'D' or 'd', _, ..]) // remove leading zeros
-        {
-            var builder = new StringBuilder(s);
-
-            while (builder is ['0', ..])
-            {
-                builder.Remove(0, 1);
-            }
-
-            s = builder.ToString();
-        }
-
-        return s;
+        get => Interlocked.CompareExchange(ref field, null, null);
+        set => Interlocked.Exchange(ref field, value);
     }
 }

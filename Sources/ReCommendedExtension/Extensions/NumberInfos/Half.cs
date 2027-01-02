@@ -1,117 +1,93 @@
-﻿using System.Globalization;
+﻿using System.ComponentModel;
+using System.Globalization;
 
 namespace ReCommendedExtension.Extensions.NumberInfos;
 
-/// <remarks>
-/// Original code from <see href="https://github.com/dotnet/dotnet"/><para/>
-/// License: MIT<para/>
-/// Copyright (c) .NET Foundation and Contributors
-/// </remarks>
-public readonly record struct Half : IFormattable // todo: remove when available (used mostly for testing)
+public readonly struct Half(ushort bits) : IEquatable<Half>, IFormattable // todo: remove when available (used mostly for testing)
 {
-    public static implicit operator Half(byte value) => (Half)(float)value;
+    const ushort signMask = 0x8000;
+    const ushort exponentMask = 0x7C00;
+    const ushort significandMask = 0x03FF;
 
-    public static implicit operator Half(sbyte value) => (Half)(float)value;
+    public static bool operator ==(Half x, Half y) => !IsNaN(x.bits) && !IsNaN(y.bits) && x.Equals(y);
 
-    public static explicit operator Half(float value)
+    public static bool operator !=(Half x, Half y) => !(x == y);
+
+    [Pure]
+    static Half FromInt32(int value)
     {
-        unchecked
+        if (value == 0)
         {
-            const uint minExp = 0x3880_0000u;
-            const uint exponent126 = 0x3f00_0000u;
-            const uint singleBiasedExponentMask = 0x7F80_0000;
-            const uint exponent13 = 0x0680_0000u;
-            const float maxHalfValueBelowInfinity = 65520.0f;
-            const uint exponentMask = 0x7C00;
-
-            var bitValue = SingleToUInt32Bits(value);
-            var sign = (bitValue & 0x8000_0000) >> 16;
-            var realMask = value is float.NaN ? 0u : ~0u;
-
-            value = Math.Abs(value);
-            value = Math.Min(maxHalfValueBelowInfinity, value);
-
-            var exponentOffset0 = SingleToUInt32Bits(Math.Max(value, UInt32BitsToSingle(minExp))) & singleBiasedExponentMask + exponent13;
-
-            value += UInt32BitsToSingle(exponentOffset0);
-            bitValue = SingleToUInt32Bits(value);
-
-            var maskedHalfExponentForNaN = ~realMask & exponentMask;
-
-            bitValue -= exponent126;
-
-            var newExponent = bitValue >> 13;
-
-            bitValue &= realMask;
-            bitValue += newExponent;
-            bitValue &= ~maskedHalfExponentForNaN;
-            bitValue |= maskedHalfExponentForNaN | sign;
-
-            return new Half((ushort)bitValue);
+            return new Half(0);
         }
-    }
 
-    public static explicit operator float(Half value)
-    {
-        unchecked
+        var sign = value < 0 ? signMask : 0u;
+        var magnitude = (uint)(value < 0 ? -value : value);
+
+        var exponent = 0;
+        var significand = magnitude;
+
+        while (significand >= 2)
         {
-            const uint exponentLowerBound = 0x3880_0000u;
-            const uint exponentOffset = 0x3800_0000u;
-            const uint singleSignMask = 0x7FFFFFFFu;
-            const uint halfExponentMask = 0x7C00;
-            const int halfToSingleBitsMask = 0x0FFF_E000;
-
-            var valueInInt16Bits = (short)value.bits;
-            var sign = (uint)valueInInt16Bits & singleSignMask;
-            var bitValueInProcess = (uint)valueInInt16Bits;
-            var offsetExponent = bitValueInProcess & halfExponentMask;
-            var subnormalMask = offsetExponent == 0u ? ~0u : 0u;
-            var maskedExponentLowerBound = subnormalMask & exponentLowerBound;
-            var offsetMaskedExponentLowerBound = exponentOffset | maskedExponentLowerBound;
-
-            bitValueInProcess <<= 13;
-            offsetMaskedExponentLowerBound <<= offsetExponent == halfExponentMask ? 1 : 0;
-            bitValueInProcess &= halfToSingleBitsMask;
-            bitValueInProcess += offsetMaskedExponentLowerBound;
-
-            var absoluteValue = SingleToUInt32Bits(UInt32BitsToSingle(bitValueInProcess) - UInt32BitsToSingle(maskedExponentLowerBound));
-
-            return UInt32BitsToSingle(absoluteValue | sign);
+            significand >>= 1;
+            exponent++;
         }
+
+        // all byte and sbyte values are exactly representable
+        var exponentBits = (ushort)((exponent + 15) << 10);
+
+        var fraction = magnitude << (10 - exponent);
+
+        return new Half((ushort)(sign | exponentBits | fraction & significandMask));
     }
 
     [Pure]
-    static uint SingleToUInt32Bits(float value) => BitConverter.ToUInt32(BitConverter.GetBytes(value), 0);
+    static bool IsNaN(ushort bits) => (bits & exponentMask) == exponentMask && (bits & significandMask) != 0;
 
-    [Pure]
-    static float UInt32BitsToSingle(uint value) => BitConverter.ToSingle(BitConverter.GetBytes(value), 0);
+    public static implicit operator Half(byte value) => FromInt32(value);
 
-    [Pure]
-    static bool AreZero(Half x, Half y) => ((x.bits | y.bits) & ~0x8000) == 0;
+    public static implicit operator Half(sbyte value) => FromInt32(value);
 
-    [Pure]
-    static bool IsNaNOrZero(Half value) => ((uint)value.bits - 1 & ~0x8000) >= 0x7C00;
+    readonly ushort bits = bits;
 
-    [Pure]
-    static bool IsNaN(Half value) => ((uint)value.bits & ~0x8000) > 0x7C00;
-
-    readonly ushort bits;
-
-    public Half(ushort bits) => this.bits = bits;
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public void Deconstruct(out ushort bits) => bits = this.bits;
 
     public override int GetHashCode()
     {
-        var bits = (uint)this.bits;
-
-        if (IsNaNOrZero(this))
+        // normalize signed zero
+        if ((bits & ~signMask) == 0)
         {
-            bits &= 0x7C00;
+            return 0;
         }
 
-        return unchecked((int)bits);
+        // normalize all NaN representations
+        if (IsNaN(bits))
+        {
+            return exponentMask | significandMask;
+        }
+
+        return bits;
     }
 
-    public bool Equals(Half other) => bits == other.bits || AreZero(this, other) || IsNaN(this) && IsNaN(other);
+    public bool Equals(Half other)
+    {
+        if (bits == other.bits)
+        {
+            return true;
+        }
+
+        // +0 and -0 compare equal
+        if ((bits & ~signMask) == 0 && (other.bits & ~signMask) == 0)
+        {
+            return true;
+        }
+
+        // all NaN representations compare equal
+        return IsNaN(bits) && IsNaN(other.bits);
+    }
+
+    public override bool Equals(object? obj) => obj is Half other && Equals(other);
 
     public override string ToString() => ToString(null, NumberFormatInfo.CurrentInfo);
 
@@ -121,5 +97,11 @@ public readonly record struct Half : IFormattable // todo: remove when available
     [Pure]
     public string ToString(IFormatProvider? provider) => ToString(null, provider);
 
-    public string ToString(string? format, IFormatProvider? provider) => ((float)this).ToString(format, provider);
+    public string ToString(string? format, IFormatProvider? provider) => FormattableToString?.Invoke(this, format, provider) ?? "";
+
+    public static Func<Half, string?, IFormatProvider?, string>? FormattableToString
+    {
+        get => Interlocked.CompareExchange(ref field, null, null);
+        set => Interlocked.Exchange(ref field, value);
+    }
 }

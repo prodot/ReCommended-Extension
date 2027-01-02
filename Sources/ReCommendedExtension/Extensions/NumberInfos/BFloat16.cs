@@ -1,61 +1,123 @@
-﻿using System.Globalization;
-using System.Runtime.CompilerServices;
+﻿using System.ComponentModel;
+using System.Globalization;
 
 namespace ReCommendedExtension.Extensions.NumberInfos;
 
-/// <remarks>
-/// Original code from <see href="https://github.com/dotnet/dotnet"/><para/>
-/// License: MIT<para/>
-/// Copyright (c) .NET Foundation and Contributors
-/// </remarks>
-public readonly record struct BFloat16 : IFormattable // todo: remove when available (used mostly for testing)
+public readonly struct BFloat16(ushort bits) : IEquatable<BFloat16>, IFormattable // todo: remove when available (used mostly for testing)
 {
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static uint RoundMidpointToEven(uint value, int trailingLength)
+    const ushort signMask = 0x8000;
+    const ushort exponentMask = 0x7F80;
+    const ushort significandMask = 0x007F;
+
+    const int exponentBias = 127;
+    const int significandBits = 7;
+
+    public static bool operator ==(BFloat16 x, BFloat16 y) => !IsNaN(x.bits) && !IsNaN(y.bits) && x.Equals(y);
+
+    public static bool operator !=(BFloat16 x, BFloat16 y) => !(x == y);
+
+    [Pure]
+    static bool IsNaN(ushort bits) => (bits & exponentMask) == exponentMask && (bits & significandMask) != 0;
+
+    [Pure]
+    static BFloat16 FromInt32(int value)
     {
-        var lower = value & (1u << trailingLength) - 1u;
-        var upper = value >>> trailingLength;
-
-        var lowerShift = ~upper & lower >>> (trailingLength - 1) & 1u;
-        lower -= lowerShift;
-        var increment = lower >>> (trailingLength - 1);
-
-        upper += increment;
-
-        return upper;
-    }
-
-    public static implicit operator BFloat16(byte value) => (BFloat16)(float)value;
-
-    public static implicit operator BFloat16(sbyte value) => (BFloat16)(float)value;
-
-    public static explicit operator BFloat16(float value)
-    {
-        unchecked
+        if (value == 0)
         {
-            var bits = SingleToUInt32Bits(value);
-            var roundedBits = RoundMidpointToEven(bits, 16);
-
-            const uint quietBit = 1u << (7 - 1);
-            return new BFloat16((ushort)(value is float.NaN ? bits >> 16 | quietBit : roundedBits));
+            return new BFloat16(0);
         }
+
+        var sign = value < 0 ? signMask : 0u;
+        var magnitude = (uint)(value < 0 ? -value : value);
+
+        var exponent = 0;
+        var normalized = magnitude;
+
+        while (normalized >= 2)
+        {
+            normalized >>= 1;
+            exponent++;
+        }
+
+        var shift = exponent - significandBits;
+        uint significand;
+
+        if (shift > 0)
+        {
+            var truncated = magnitude >> shift;
+            var remainder = magnitude & (1U << shift) - 1;
+            var halfway = 1U << (shift - 1);
+
+            // round to nearest, ties to even
+            if (remainder > halfway || remainder == halfway && (truncated & 1) != 0)
+            {
+                truncated++;
+            }
+
+            significand = truncated;
+        }
+        else
+        {
+            significand = magnitude << -shift;
+        }
+
+        // rounding may overflow the significand
+        if (significand == 1U << (significandBits + 1))
+        {
+            significand >>= 1;
+            exponent++;
+        }
+
+        var exponentBits = (ushort)((exponent + exponentBias) << significandBits);
+        var fractionBits = (ushort)(significand & significandMask);
+
+        return new BFloat16((ushort)(sign | exponentBits | fractionBits));
     }
 
-    public static explicit operator float(BFloat16 value) => unchecked(UInt32BitsToSingle((uint)(value.bits << 16)));
+    public static implicit operator BFloat16(byte value) => FromInt32(value);
 
-    [Pure]
-    static uint SingleToUInt32Bits(float value) => BitConverter.ToUInt32(BitConverter.GetBytes(value), 0);
+    public static implicit operator BFloat16(sbyte value) => FromInt32(value);
 
-    [Pure]
-    static float UInt32BitsToSingle(uint value) => BitConverter.ToSingle(BitConverter.GetBytes(value), 0);
+    readonly ushort bits = bits;
 
-    readonly ushort bits;
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public void Deconstruct(out ushort bits) => bits = this.bits;
 
-    public BFloat16(ushort bits) => this.bits = bits;
+    public override int GetHashCode()
+    {
+        // normalize positive and negative zero
+        if ((bits & ~signMask) == 0)
+        {
+            return 0;
+        }
 
-    public override int GetHashCode() => ((float)this).GetHashCode();
+        // normalize all NaN representations
+        if (IsNaN(bits))
+        {
+            return exponentMask | significandMask;
+        }
 
-    public bool Equals(BFloat16 other) => ((float)this).Equals((float)other);
+        return bits;
+    }
+
+    public bool Equals(BFloat16 other)
+    {
+        if (bits == other.bits)
+        {
+            return true;
+        }
+
+        // positive and negative zero compare equal
+        if ((bits & ~signMask) == 0 && (other.bits & ~signMask) == 0)
+        {
+            return true;
+        }
+
+        // all NaN representations compare equal
+        return IsNaN(bits) && IsNaN(other.bits);
+    }
+
+    public override bool Equals(object? obj) => obj is BFloat16 other && Equals(other);
 
     public override string ToString() => ToString(null, NumberFormatInfo.CurrentInfo);
 
@@ -65,5 +127,11 @@ public readonly record struct BFloat16 : IFormattable // todo: remove when avail
     [Pure]
     public string ToString(IFormatProvider? provider) => ToString(null, provider);
 
-    public string ToString(string? format, IFormatProvider? provider) => ((float)this).ToString(format, provider);
+    public string ToString(string? format, IFormatProvider? provider) => FormattableToString?.Invoke(this, format, provider) ?? "";
+
+    public static Func<BFloat16, string?, IFormatProvider?, string>? FormattableToString
+    {
+        get => Interlocked.CompareExchange(ref field, null, null);
+        set => Interlocked.Exchange(ref field, value);
+    }
 }

@@ -329,15 +329,15 @@ public sealed class ExpressionResultAnalyzerTests : CSharpAnalyzerTests
 
         // expression result
 
-        Test(right => uint128.DivRem(0, right), _ => (0, 0), [..values.Except(new uint128[1])]);
+        Test(right => uint128.DivRem(0u, right), _ => (0u, 0u), [..values.Except(new uint128[1])]);
 
         Test(n => uint128.RotateLeft(n, 0), n => n, values);
         Test(n => uint128.RotateRight(n, 0), n => n, values);
 
         Test(n => n.Equals(null), _ => false, values);
 
-        Test(n => uint128.Clamp(n, 1, 1), _ => 1, values);
-        Test(n => uint128.Clamp(n, 0, uint128.MaxValue), n => n, values);
+        Test(n => uint128.Clamp(n, 1u, 1u), _ => 1u, values);
+        Test(n => uint128.Clamp(n, 0u, uint128.MaxValue), n => n, values);
 
         Test(n => uint128.Max(n, n), n => n, values);
         Test(n => uint128.Min(n, n), n => n, values);
@@ -493,9 +493,9 @@ public sealed class ExpressionResultAnalyzerTests : CSharpAnalyzerTests
             (sbyte)2,
             -1,
             -2,
-            (half)(-0f),
-            (half)1.2f,
-            (half)(-1.2f),
+            half.FromSingle(-0f),
+            half.FromSingle(1.2f),
+            half.FromSingle(-1.2f),
             half.MaxValue,
             half.MinValue,
             half.Epsilon,
@@ -522,9 +522,9 @@ public sealed class ExpressionResultAnalyzerTests : CSharpAnalyzerTests
             (sbyte)2,
             -1,
             -2,
-            (bFloat16)(-0f),
-            (bFloat16)1.2f,
-            (bFloat16)(-1.2f),
+            bFloat16.FromSingle(-0f),
+            bFloat16.FromSingle(1.2f),
+            bFloat16.FromSingle(-1.2f),
             bFloat16.MaxValue,
             bFloat16.MinValue,
             bFloat16.Epsilon,

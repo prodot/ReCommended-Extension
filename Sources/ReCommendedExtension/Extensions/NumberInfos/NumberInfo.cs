@@ -337,7 +337,7 @@ public abstract record NumberInfo
             {
                 case { Kind: ConstantValueKind.Long, LongValue: >= 0 and var value }:
                     implicitlyConverted = true;
-                    return value;
+                    return unchecked((ulong)value);
 
                 case { Kind: ConstantValueKind.Ulong, UlongValue: var value }:
                     implicitlyConverted = true;
@@ -345,7 +345,7 @@ public abstract record NumberInfo
 
                 case { Kind: ConstantValueKind.Int, IntValue: >= 0 and var value }:
                     implicitlyConverted = true;
-                    return value;
+                    return unchecked((uint)value);
 
                 case { Kind: ConstantValueKind.Uint, UintValue: var value }:
                     implicitlyConverted = true;
@@ -953,7 +953,7 @@ public abstract record NumberInfo
         return constant.GetText();
     }
 
-    internal static NumberInfo<byte> Byte { get; } = new()
+    static NumberInfo<byte> Byte { get; } = new()
     {
         ClrTypeName = PredefinedType.BYTE_FQN,
         TypeCode = System.TypeCode.Byte,
@@ -979,7 +979,7 @@ public abstract record NumberInfo
         AreMinMaxConstants = (a, b) => TryGetByteConstant(a, out _) == byte.MinValue && TryGetByteConstant(b, out _) == byte.MaxValue,
     };
 
-    internal static NumberInfo<sbyte> SByte { get; } = new()
+    static NumberInfo<sbyte> SByte { get; } = new()
     {
         ClrTypeName = PredefinedType.SBYTE_FQN,
         TypeCode = System.TypeCode.SByte,
@@ -1005,7 +1005,7 @@ public abstract record NumberInfo
         AreMinMaxConstants = (a, b) => TryGetSByteConstant(a, out _) == sbyte.MinValue && TryGetSByteConstant(b, out _) == sbyte.MaxValue,
     };
 
-    internal static NumberInfo<short> Int16 { get; } = new()
+    static NumberInfo<short> Int16 { get; } = new()
     {
         ClrTypeName = PredefinedType.SHORT_FQN,
         TypeCode = System.TypeCode.Int16,
@@ -1031,7 +1031,7 @@ public abstract record NumberInfo
         AreMinMaxConstants = (a, b) => TryGetInt16Constant(a, out _) == short.MinValue && TryGetInt16Constant(b, out _) == short.MaxValue,
     };
 
-    internal static NumberInfo<ushort> UInt16 { get; } = new()
+    static NumberInfo<ushort> UInt16 { get; } = new()
     {
         ClrTypeName = PredefinedType.USHORT_FQN,
         TypeCode = System.TypeCode.UInt16,
@@ -1083,7 +1083,7 @@ public abstract record NumberInfo
         AreMinMaxConstants = (a, b) => TryGetInt32Constant(a, out _) == int.MinValue && TryGetInt32Constant(b, out _) == int.MaxValue,
     };
 
-    internal static NumberInfo<uint> UInt32 { get; } = new()
+    static NumberInfo<uint> UInt32 { get; } = new()
     {
         ClrTypeName = PredefinedType.UINT_FQN,
         TypeCode = System.TypeCode.UInt32,
@@ -1161,7 +1161,7 @@ public abstract record NumberInfo
         AreMinMaxConstants = (a, b) => TryGetUInt64Constant(a, out _) == ulong.MinValue && TryGetUInt64Constant(b, out _) == ulong.MaxValue,
     };
 
-    internal static NumberInfo<Int128> Int128 { get; } = new()
+    static NumberInfo<Int128> Int128 { get; } = new()
     {
         ClrTypeName = PredefinedType.INT128_FQN,
         FormatSpecifiers =
@@ -1170,7 +1170,7 @@ public abstract record NumberInfo
             | FormatSpecifiers.Binary
             | FormatSpecifiers.Hexadecimal
             | FormatSpecifiers.Decimal,
-        MaxValueStringLength = Extensions.NumberInfos.Int128.MaxValue.ToString().Length,
+        MaxValueStringLength = 39, // todo: use Int128.MaxValue.ToString().Length when available
         TryGetConstant = TryGetInt128Constant,
         CastConstant = CastConstantToInt128,
         Cast = expression => expression.Cast("Int128").GetText(),
@@ -1186,7 +1186,7 @@ public abstract record NumberInfo
             && TryGetInt128Constant(b, out _) == Extensions.NumberInfos.Int128.MaxValue,
     };
 
-    internal static NumberInfo<UInt128> UInt128 { get; } = new()
+    static NumberInfo<UInt128> UInt128 { get; } = new()
     {
         ClrTypeName = PredefinedType.UINT128_FQN,
         FormatSpecifiers =
@@ -1195,22 +1195,22 @@ public abstract record NumberInfo
             | FormatSpecifiers.Binary
             | FormatSpecifiers.Hexadecimal
             | FormatSpecifiers.Decimal,
-        MaxValueStringLength = NumberInfos.UInt128.MaxValue.ToString().Length,
+        MaxValueStringLength = 39, // todo: use UInt128.MaxValue.ToString().Length when available
         TryGetConstant = TryGetUInt128Constant,
         CastConstant = CastConstantToUInt128,
         Cast = expression => expression.Cast("UInt128").GetText(),
         CastZero = _ => "(UInt128)0",
-        IsZeroConstant = expression => TryGetUInt128Constant(expression, out _) == 0,
-        IsZeroOrOneConstant = expression => TryGetUInt128Constant(expression, out _) is var c && (c == 0 || c == 1),
-        IsNonZeroConstant = expression => TryGetUInt128Constant(expression, out _) is { } value && value != 0,
+        IsZeroConstant = expression => TryGetUInt128Constant(expression, out _) == 0u,
+        IsZeroOrOneConstant = expression => TryGetUInt128Constant(expression, out _) is var c && (c == 0u || c == 1u),
+        IsNonZeroConstant = expression => TryGetUInt128Constant(expression, out _) is { } value && value != 0u,
         AreEqualConstants = (a, b) => TryGetUInt128Constant(a, out _) is { } x && TryGetUInt128Constant(b, out _) is { } y && x == y,
         AreEqualOrOneLessConstants =
-            (a, b) => TryGetUInt128Constant(a, out _) is { } x && TryGetUInt128Constant(b, out _) is { } y && (x == y || x < y && x == y - 1),
+            (a, b) => TryGetUInt128Constant(a, out _) is { } x && TryGetUInt128Constant(b, out _) is { } y && (x == y || x < y && x == y - 1u),
         AreMinMaxConstants = (a, b)
             => TryGetUInt128Constant(a, out _) == NumberInfos.UInt128.MinValue && TryGetUInt128Constant(b, out _) == NumberInfos.UInt128.MaxValue,
     };
 
-    internal static NumberInfo<nint> IntPtr { get; } = new()
+    static NumberInfo<nint> IntPtr { get; } = new()
     {
         ClrTypeName = PredefinedType.INTPTR_FQN,
         FormatSpecifiers =
@@ -1231,7 +1231,7 @@ public abstract record NumberInfo
             => TryGetIntPtrConstant(a, out _) is { } x && TryGetIntPtrConstant(b, out _) is { } y && (x == y || x < y && x == y - 1),
     };
 
-    internal static NumberInfo<nuint> UIntPtr { get; } = new()
+    static NumberInfo<nuint> UIntPtr { get; } = new()
     {
         ClrTypeName = PredefinedType.UINTPTR_FQN,
         FormatSpecifiers =

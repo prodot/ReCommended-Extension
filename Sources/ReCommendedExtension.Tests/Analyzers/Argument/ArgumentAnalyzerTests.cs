@@ -48,6 +48,29 @@ public sealed class ArgumentAnalyzerTests : CSharpAnalyzerTests
 
     readonly int[] digitsValues = [0, 1, 2];
 
+    public ArgumentAnalyzerTests()
+    {
+        int128.FormattableToString = MissingInt128Methods.ToString;
+        uint128.FormattableToString = MissingUInt128Methods.ToString;
+        half.FormattableToString = MissingHalfMethods.ToString;
+        bFloat16.FormattableToString = MissingBFloat16Methods.ToString;
+    }
+
+    public override void TestFixtureTearDown()
+    {
+        try
+        {
+            int128.FormattableToString = null;
+            uint128.FormattableToString = null;
+            half.FormattableToString = null;
+            bFloat16.FormattableToString = null;
+        }
+        finally
+        {
+            base.TestFixtureTearDown();
+        }
+    }
+
     protected override string RelativeTestDataPath => @"Analyzers\Argument";
 
     protected override bool UseHighlighting(IHighlighting highlighting)
@@ -1037,9 +1060,9 @@ public sealed class ArgumentAnalyzerTests : CSharpAnalyzerTests
             (sbyte)2,
             -1,
             -2,
-            (half)(-0f),
-            (half)1.2f,
-            (half)(-1.2f),
+            half.FromSingle(-0f),
+            half.FromSingle(1.2f),
+            half.FromSingle(-1.2f),
             half.MaxValue,
             half.MinValue,
             half.Epsilon,
@@ -1118,9 +1141,9 @@ public sealed class ArgumentAnalyzerTests : CSharpAnalyzerTests
             (sbyte)2,
             -1,
             -2,
-            (bFloat16)(-0f),
-            (bFloat16)1.2f,
-            (bFloat16)(-1.2f),
+            bFloat16.FromSingle(-0f),
+            bFloat16.FromSingle(1.2f),
+            bFloat16.FromSingle(-1.2f),
             bFloat16.MaxValue,
             bFloat16.MinValue,
             bFloat16.Epsilon,
